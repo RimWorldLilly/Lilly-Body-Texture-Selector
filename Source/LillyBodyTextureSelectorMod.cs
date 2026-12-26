@@ -70,7 +70,7 @@ public sealed class LillyBodyTextureSelectorMod : Mod
 
             try
             {
-                pawn.Drawer?.renderer?.graphics?.ResolveApparelGraphics();
+                pawn.Drawer?.renderer?.SetAllGraphicsDirty();
             }
             catch (Exception exception)
             {
