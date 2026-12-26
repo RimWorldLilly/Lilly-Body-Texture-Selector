@@ -1,6 +1,10 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.32
+------
+- Update the cumulative patch version after the generated assembly commit.
+
 0.1.30
 ------
 - Update check-only validation for the shared path-based apparel fallback resolver.
