@@ -38,5 +38,10 @@ $patch = Get-Content -LiteralPath $patchPath -Raw
 Assert-Check ($patch.Contains("ref BodyTypeDef bodyType")) "Patch replaces only apparel lookup argument"
 Assert-Check (-not ($patch -match "pawn\.story\.bodyType\s*=")) "Patch does not assign pawn body type"
 
+$renderPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs"
+$renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
+Assert-Check ($renderPatch.Contains("PawnRenderNode_Apparel")) "RimWorld 1.7 apparel render tree is patched"
+Assert-Check ($renderPatch.Contains("TryGetGraphicApparel")) "Render-tree patch uses the canonical apparel graphic resolver"
+
 Write-Host "Validation passed: $($checks.Count) checks."
 $checks | ForEach-Object { Write-Host " - $_" }
