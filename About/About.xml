@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ModMetaData>
+  <name>Lilly Body Texture Selector</name>
+  <author>Lilly</author>
+  <packageId>Lilly.BodyTextureSelector</packageId>
+  <url>https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector</url>
+  <modIconPath>Lilly_64</modIconPath>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description><![CDATA[
+[한국어]
+Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래픽 조회에 사용할 체형 텍스처 기준을 전역으로 선택합니다.
+
+• 모드별 체형 목록과 바디 텍스처 미리보기
+• 정면 기본 표시, 측면·후면 회전 미리보기
+• 선택한 BodyTypeDef 이름을 체형별 의류 그래픽 조회에만 적용
+• 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
+• 기본값 복원
+
+중요: 폰의 실제 체형, 성별, 신체 구조 및 바디 렌더링은 변경하지 않습니다. 의류 wornGraphicPath에서 체형별 그래픽 변형을 찾을 때 사용할 BodyTypeDef만 대체합니다. 선택한 체형 이름에 해당하는 의류 텍스처가 없는 의류는 올바르게 표시되지 않을 수 있습니다. Overhead 레이어는 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
+
+RimWorld 1.7 전용. Harmony 필요.
+
+[English]
+Browse BodyTypeDefs supplied by Core and installed mods, then choose the global body-type reference used to resolve apparel texture variants.
+
+• Body types grouped by their source mod
+• Front, side, and back body texture previews
+• Applies the selected BodyTypeDef name only to body-type-specific apparel graphic lookup
+• Refreshes loaded pawns' apparel graphics immediately after applying
+• Restore native behavior at any time
+
+Important: This mod does not change a pawn's actual body type, gender, body structure, or body rendering. It replaces only the BodyTypeDef used when resolving body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. The Overhead layer follows vanilla behavior and does not use a body-type suffix.
+
+For RimWorld 1.7. Requires Harmony.
+
+[저작권 및 라이선스]
+Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
+
+[Copyright & License]
+Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
+
+More details:
+한국어 설명서: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.ko.md
+English documentation: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.en.md
+
+Source code:
+https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/Source/LillyBodyTextureSelectorMod.cs
+  ]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.1</modVersion>
+</ModMetaData>

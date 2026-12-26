@@ -1,0 +1,11 @@
+Lilly Body Texture Selector - Changelog
+========================================
+
+0.1.1
+-----
+- Initial RimWorld 1.7 implementation.
+- Discover BodyTypeDef entries from Core and installed mods.
+- Add mod-filtered body preview grid with front, side, and back views.
+- Add global apparel texture-reference selection without changing pawn body attributes.
+- Refresh loaded apparel graphic records when the selection is applied.
+- Add Korean and English localization, build script, CI workflow, and documentation.

@@ -1,0 +1,42 @@
+$ErrorActionPreference = "Stop"
+
+$modRoot = Split-Path -Parent $PSScriptRoot
+$checks = [System.Collections.Generic.List[string]]::new()
+
+function Assert-Check([bool]$condition, [string]$message) {
+    if (-not $condition) {
+        throw "Validation failed: $message"
+    }
+    $script:checks.Add($message)
+}
+
+$aboutPath = Join-Path $modRoot "About/About.xml"
+$projectPath = Join-Path $modRoot "Source/LillyBodyTextureSelector.csproj"
+$buildPath = Join-Path $modRoot "Build.bat"
+$iconPath = Join-Path $modRoot "Textures/Lilly_64.png"
+
+Assert-Check (Test-Path $aboutPath) "About/About.xml exists"
+Assert-Check (Test-Path $projectPath) "Source project exists"
+Assert-Check (Test-Path $buildPath) "Build.bat exists"
+Assert-Check (Test-Path $iconPath) "Textures/Lilly_64.png exists"
+
+[xml]$about = Get-Content -LiteralPath $aboutPath -Raw
+Assert-Check ($about.ModMetaData.packageId -eq "Lilly.BodyTextureSelector") "PackageId matches"
+Assert-Check ($about.ModMetaData.supportedVersions.li -contains "1.7") "RimWorld 1.7 is declared"
+$description = [string]$about.ModMetaData.description
+$descriptionBytes = [System.Text.Encoding]::UTF8.GetByteCount($description)
+Assert-Check ($descriptionBytes -le 8000) "About description is within 8000 UTF-8 bytes"
+
+$project = Get-Content -LiteralPath $projectPath -Raw
+Assert-Check ($project.Contains("Assembly-CSharp.dll")) "Assembly-CSharp reference is present"
+Assert-Check ($project.Contains("UnityStubs.dll")) "UnityStubs reference is present"
+Assert-Check ($project.Contains("0Harmony.dll")) "Harmony reference is present"
+Assert-Check (-not ($project -match "[A-Za-z]:\\")) "No hard-coded drive path"
+
+$patchPath = Join-Path $modRoot "Source/Patches/ApparelGraphicRecordGetterPatch.cs"
+$patch = Get-Content -LiteralPath $patchPath -Raw
+Assert-Check ($patch.Contains("ref BodyTypeDef bodyType")) "Patch replaces only apparel lookup argument"
+Assert-Check (-not ($patch -match "pawn\.story\.bodyType\s*=")) "Patch does not assign pawn body type"
+
+Write-Host "Validation passed: $($checks.Count) checks."
+$checks | ForEach-Object { Write-Host " - $_" }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyBodyTextureSelector_SettingsDescription>설치된 모드의 체형 중 의류 텍스처가 참조할 체형을 선택합니다. 폰의 실제 체형은 변경되지 않습니다.</LillyBodyTextureSelector_SettingsDescription>
+  <LillyBodyTextureSelector_CurrentSelection>현재 의류 텍스처 기준: {0}</LillyBodyTextureSelector_CurrentSelection>
+  <LillyBodyTextureSelector_OpenSelector>바디 텍스처 기준 선택</LillyBodyTextureSelector_OpenSelector>
+  <LillyBodyTextureSelector_DefaultSelection>폰의 실제 체형 사용</LillyBodyTextureSelector_DefaultSelection>
+  <LillyBodyTextureSelector_MissingSelection>찾을 수 없는 BodyTypeDef: {0}</LillyBodyTextureSelector_MissingSelection>
+  <LillyBodyTextureSelector_WindowDescription>체형별 의류 텍스처를 찾을 때 사용할 체형을 선택합니다. 폰의 실제 체형은 그대로 유지됩니다.</LillyBodyTextureSelector_WindowDescription>
+  <LillyBodyTextureSelector_ModFilter>모드</LillyBodyTextureSelector_ModFilter>
+  <LillyBodyTextureSelector_AllMods>모든 모드</LillyBodyTextureSelector_AllMods>
+  <LillyBodyTextureSelector_Rotate>보기: {0} (회전)</LillyBodyTextureSelector_Rotate>
+  <LillyBodyTextureSelector_BodyCount>검색된 체형: {0}개</LillyBodyTextureSelector_BodyCount>
+  <LillyBodyTextureSelector_Front>정면</LillyBodyTextureSelector_Front>
+  <LillyBodyTextureSelector_Side>측면</LillyBodyTextureSelector_Side>
+  <LillyBodyTextureSelector_Back>후면</LillyBodyTextureSelector_Back>
+  <LillyBodyTextureSelector_MissingPreview>해당 방향 텍스처 없음</LillyBodyTextureSelector_MissingPreview>
+  <LillyBodyTextureSelector_SelectedBody>선택 대기: {0}</LillyBodyTextureSelector_SelectedBody>
+  <LillyBodyTextureSelector_Reset>기본값 사용</LillyBodyTextureSelector_Reset>
+  <LillyBodyTextureSelector_Cancel>취소</LillyBodyTextureSelector_Cancel>
+  <LillyBodyTextureSelector_Apply>적용</LillyBodyTextureSelector_Apply>
+</LanguageData>
