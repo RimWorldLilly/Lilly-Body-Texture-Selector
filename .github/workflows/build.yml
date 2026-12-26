@@ -45,10 +45,19 @@ jobs:
           dotnet build "Source/LillyBodyTextureSelector.csproj" --configuration Release --nologo "-p:GameRoot=$referenceRoot" "-p:HarmonyPath=$harmonyPath"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "Assemblies/Lilly.BodyTextureSelector.dll")) { throw "Build succeeded but Assemblies/Lilly.BodyTextureSelector.dll was not created." }
+          $stagedDll = Join-Path $env:RUNNER_TEMP "Lilly.BodyTextureSelector.dll"
+          Copy-Item "Assemblies/Lilly.BodyTextureSelector.dll" $stagedDll -Force
 
       - name: Commit generated mod DLL
         shell: pwsh
         run: |
+          $stagedDll = Join-Path $env:RUNNER_TEMP "Lilly.BodyTextureSelector.dll"
+          git fetch origin "$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git reset --hard "origin/$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force "Assemblies" | Out-Null
+          Copy-Item $stagedDll "Assemblies/Lilly.BodyTextureSelector.dll" -Force
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "Assemblies/Lilly.BodyTextureSelector.dll"
