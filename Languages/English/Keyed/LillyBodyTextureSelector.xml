@@ -39,9 +39,17 @@
   <LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>Choose apparel that skips this mod's body-type fallback and uses each pawn's original body type for vanilla graphic lookup.</LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>
   <LillyBodyTextureSelector_ApparelExceptionWindowDescription>Click an apparel tile to toggle its exception. Excluded apparel skips this mod's body-type fallback and uses vanilla lookup with each pawn's original body type.</LillyBodyTextureSelector_ApparelExceptionWindowDescription>
   <LillyBodyTextureSelector_ApparelExceptionModFilter>Mods</LillyBodyTextureSelector_ApparelExceptionModFilter>
+  <LillyBodyTextureSelector_SearchLabel>Search:</LillyBodyTextureSelector_SearchLabel>
+  <LillyBodyTextureSelector_ApparelExceptionFilterAll>All</LillyBodyTextureSelector_ApparelExceptionFilterAll>
+  <LillyBodyTextureSelector_ApparelExceptionFilterActive>Exception active</LillyBodyTextureSelector_ApparelExceptionFilterActive>
+  <LillyBodyTextureSelector_ApparelExceptionFilterInactive>No exception</LillyBodyTextureSelector_ApparelExceptionFilterInactive>
+  <LillyBodyTextureSelector_SelectVisibleApparel>Select all visible</LillyBodyTextureSelector_SelectVisibleApparel>
+  <LillyBodyTextureSelector_DeselectVisibleApparel>Deselect all visible</LillyBodyTextureSelector_DeselectVisibleApparel>
+  <LillyBodyTextureSelector_SelectVisibleApparelTooltip>Enable the exception only for apparel currently visible after the mod, search, and status filters.</LillyBodyTextureSelector_SelectVisibleApparelTooltip>
+  <LillyBodyTextureSelector_DeselectVisibleApparelTooltip>Disable the exception only for apparel currently visible after the mod, search, and status filters.</LillyBodyTextureSelector_DeselectVisibleApparelTooltip>
   <LillyBodyTextureSelector_ApparelExceptionSearch>Search apparel</LillyBodyTextureSelector_ApparelExceptionSearch>
   <LillyBodyTextureSelector_ApparelExceptionCount>Exceptions active: {0}</LillyBodyTextureSelector_ApparelExceptionCount>
-  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>Apparel found: {0} / exceptions active: {1}</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
+  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>Visible apparel: {0} / exceptions active: {1}</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
   <LillyBodyTextureSelector_ApparelExceptionActive>Exception active</LillyBodyTextureSelector_ApparelExceptionActive>
   <LillyBodyTextureSelector_ApparelExceptionInactive>Vanilla body lookup</LillyBodyTextureSelector_ApparelExceptionInactive>
   <LillyBodyTextureSelector_ApparelExceptionToggleTooltip>Click to enable or disable this apparel exception. Changes are saved immediately.</LillyBodyTextureSelector_ApparelExceptionToggleTooltip>

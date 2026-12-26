@@ -312,19 +312,46 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         if (string.IsNullOrWhiteSpace(apparelDefName))
             return;
 
+        SetApparelExceptionsActive(new[] { apparelDefName }, active);
+    }
+
+    public bool SetApparelExceptionsActive(IEnumerable<string> apparelDefNames, bool active)
+    {
+        if (apparelDefNames == null)
+            return false;
+
         Settings.ExcludedApparelDefNames ??= new List<string>();
-        bool exists = Settings.ExcludedApparelDefNames.Any(name =>
-            string.Equals(name, apparelDefName, StringComparison.OrdinalIgnoreCase));
+        HashSet<string> targetNames = new(
+            apparelDefNames.Where(name => !string.IsNullOrWhiteSpace(name)),
+            StringComparer.OrdinalIgnoreCase);
+        if (targetNames.Count == 0)
+            return false;
 
-        if (active && !exists)
-            Settings.ExcludedApparelDefNames.Add(apparelDefName);
-        else if (!active && exists)
-            Settings.ExcludedApparelDefNames.RemoveAll(name =>
-                string.Equals(name, apparelDefName, StringComparison.OrdinalIgnoreCase));
+        bool changed = false;
+        if (active)
+        {
+            HashSet<string> existingNames = new(
+                Settings.ExcludedApparelDefNames,
+                StringComparer.OrdinalIgnoreCase);
+            foreach (string defName in targetNames)
+            {
+                if (existingNames.Add(defName))
+                {
+                    Settings.ExcludedApparelDefNames.Add(defName);
+                    changed = true;
+                }
+            }
+        }
         else
-            return;
+        {
+            changed = Settings.ExcludedApparelDefNames.RemoveAll(
+                name => targetNames.Contains(name)) > 0;
+        }
 
-        SaveAndRefreshApparelSettings();
+        if (changed)
+            SaveAndRefreshApparelSettings();
+
+        return changed;
     }
 
     private void SaveAndRefreshApparelSettings()

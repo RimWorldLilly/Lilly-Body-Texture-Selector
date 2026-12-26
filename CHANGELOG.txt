@@ -1,3 +1,11 @@
+0.1.40
+------
+- Replace button-styled mod rows in the apparel exception window with RimWorld's standard selectable list rows.
+- Add filters for all apparel, active exceptions, and apparel without exceptions.
+- Add select all visible and deselect all visible actions scoped to the current mod, search, and status filters.
+- Apply bulk exception changes with one settings save and one loaded-pawn graphics refresh.
+- Cache the filtered mod list and apparel grid separately.
+
 v0.1.39
 
 ----------------------------------------

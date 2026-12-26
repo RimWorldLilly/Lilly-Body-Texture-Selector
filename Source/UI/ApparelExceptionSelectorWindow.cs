@@ -23,10 +23,14 @@ public sealed class ApparelExceptionSelectorWindow : Window
     private string apparelSearch = string.Empty;
     private Vector2 modScrollPosition;
     private Vector2 apparelScrollPosition;
+    private List<ModEntry> filteredModsCache = new();
+    private string cachedModSearch = string.Empty;
+    private bool hasFilteredModsCache;
     private List<ThingDef> filteredApparelCache = new();
     private string cachedSelectedModPackageId = string.Empty;
-    private string cachedModSearch = string.Empty;
     private string cachedApparelSearch = string.Empty;
+    private ExceptionFilter cachedExceptionFilter;
+    private ExceptionFilter exceptionFilter;
     private int cachedExceptionCount;
     private bool hasFilteredApparelCache;
 
@@ -89,97 +93,186 @@ public sealed class ApparelExceptionSelectorWindow : Window
     {
         Widgets.DrawMenuSection(rect);
         Rect inner = rect.ContractedBy(8f);
+        const float headingHeight = 22f;
+        const float searchHeight = 30f;
+
         Widgets.Label(
-            new Rect(inner.x, inner.y, inner.width, 24f),
+            new Rect(inner.x, inner.y, inner.width, headingHeight),
             "LillyBodyTextureSelector_ApparelExceptionModFilter".Translate());
 
-        Rect searchRect = new(inner.x, inner.y + 25f, inner.width, 30f);
+        Rect searchLabelRect = new(inner.x, inner.y + headingHeight, 58f, searchHeight);
+        Widgets.Label(searchLabelRect, "LillyBodyTextureSelector_SearchLabel".Translate());
+        Rect searchRect = new(
+            searchLabelRect.xMax + 3f,
+            searchLabelRect.y,
+            inner.width - searchLabelRect.width - 3f,
+            searchHeight);
+        string previousSearch = modSearch;
         modSearch = Widgets.TextField(searchRect, modSearch);
+        if (!string.Equals(previousSearch, modSearch, StringComparison.Ordinal))
+            hasFilteredModsCache = false;
+
+        EnsureFilteredModsCache();
 
         Rect listRect = new(
             inner.x,
-            searchRect.yMax + 6f,
+            searchRect.yMax + 5f,
             inner.width,
-            inner.height - 61f);
-        const float rowHeight = 32f;
-        int visibleCount = 1 + mods.Count(entry =>
-            string.IsNullOrEmpty(modSearch)
-            || Contains(entry.Name, modSearch)
-            || Contains(entry.PackageId, modSearch));
-        Rect viewRect = new(0f, 0f, listRect.width - 16f, visibleCount * rowHeight);
+            inner.height - headingHeight - searchHeight - 5f);
+        const float rowHeight = 21f;
+        int visibleCount = filteredModsCache.Count + 1;
+        Rect viewRect = new(0f, 0f, listRect.width - 16f, visibleCount * rowHeight + 2f);
 
         Widgets.BeginScrollView(listRect, ref modScrollPosition, viewRect);
-        float y = 0f;
-        DrawModButton(
-            new Rect(0f, y, viewRect.width, rowHeight),
-            string.Empty,
-            "LillyBodyTextureSelector_AllMods".Translate().ToString(),
-            apparelDefs.Count,
-            ref y);
+        Listing_Standard listing = new();
+        listing.Begin(new Rect(0f, 0f, viewRect.width, viewRect.height));
 
-        foreach (ModEntry entry in mods)
+        if (listing.SelectableDef(
+            string.Format("{0} ({1})", "LillyBodyTextureSelector_AllMods".Translate(), apparelDefs.Count),
+            string.IsNullOrEmpty(selectedModPackageId),
+            null))
         {
-            if (!string.IsNullOrEmpty(modSearch)
-                && !Contains(entry.Name, modSearch)
-                && !Contains(entry.PackageId, modSearch))
-                continue;
-
-            DrawModButton(
-                new Rect(0f, y, viewRect.width, rowHeight),
-                entry.PackageId,
-                entry.Name,
-                entry.Count,
-                ref y);
+            SelectMod(string.Empty);
         }
 
+        foreach (ModEntry entry in filteredModsCache)
+        {
+            if (listing.SelectableDef(
+                string.Format("{0} ({1})", entry.Name, entry.Count),
+                string.Equals(selectedModPackageId, entry.PackageId, StringComparison.OrdinalIgnoreCase),
+                null))
+            {
+                SelectMod(entry.PackageId);
+            }
+        }
+
+        listing.End();
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.UpperLeft;
+        Text.WordWrap = true;
         Widgets.EndScrollView();
     }
 
-    private void DrawModButton(Rect rect, string packageId, string label, int count, ref float y)
+    private void EnsureFilteredModsCache()
+    {
+        if (hasFilteredModsCache
+            && string.Equals(cachedModSearch, modSearch, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        filteredModsCache = mods
+            .Where(entry => string.IsNullOrEmpty(modSearch)
+                || Contains(entry.Name, modSearch)
+                || Contains(entry.PackageId, modSearch))
+            .ToList();
+
+        cachedModSearch = modSearch;
+        hasFilteredModsCache = true;
+        modScrollPosition = Vector2.zero;
+    }
+
+    private void SelectMod(string packageId)
     {
         if (string.Equals(selectedModPackageId, packageId, StringComparison.OrdinalIgnoreCase))
-            Widgets.DrawHighlightSelected(rect);
+            return;
 
-        if (Widgets.ButtonText(rect, string.Format("{0} ({1})", label, count)))
-            selectedModPackageId = packageId;
-
-        y = rect.yMax + 1f;
+        selectedModPackageId = packageId;
+        hasFilteredApparelCache = false;
+        apparelScrollPosition = Vector2.zero;
     }
 
     private void DrawApparelPanel(Rect rect)
     {
         Widgets.DrawMenuSection(rect);
         Rect inner = rect.ContractedBy(8f);
-        const float controlsHeight = 34f;
 
-        Rect searchLabel = new(inner.x, inner.y, 128f, controlsHeight);
-        Widgets.Label(searchLabel, "LillyBodyTextureSelector_ApparelExceptionSearch".Translate());
+        const float searchHeight = 30f;
+        const float filterHeight = 25f;
+        const float actionHeight = 32f;
+        const float countHeight = 22f;
+        const float rowGap = 4f;
 
+        Rect searchLabelRect = new(inner.x, inner.y, 58f, searchHeight);
+        Widgets.Label(searchLabelRect, "LillyBodyTextureSelector_SearchLabel".Translate());
         Rect searchRect = new(
-            searchLabel.xMax + 4f,
+            searchLabelRect.xMax + 3f,
             inner.y,
-            inner.width - searchLabel.width - 4f,
-            controlsHeight);
+            inner.width - searchLabelRect.width - 3f,
+            searchHeight);
+        string previousSearch = apparelSearch;
         apparelSearch = Widgets.TextField(searchRect, apparelSearch);
+        if (!string.Equals(previousSearch, apparelSearch, StringComparison.Ordinal))
+            hasFilteredApparelCache = false;
+
+        float filterY = searchRect.yMax + rowGap;
+        float filterWidth = inner.width / 3f;
+        if (Widgets.RadioButtonLabeled(
+            new Rect(inner.x, filterY, filterWidth, filterHeight),
+            "LillyBodyTextureSelector_ApparelExceptionFilterAll".Translate(),
+            exceptionFilter == ExceptionFilter.All))
+        {
+            SetExceptionFilter(ExceptionFilter.All);
+        }
+        else if (Widgets.RadioButtonLabeled(
+            new Rect(inner.x + filterWidth, filterY, filterWidth, filterHeight),
+            "LillyBodyTextureSelector_ApparelExceptionFilterActive".Translate(),
+            exceptionFilter == ExceptionFilter.Active))
+        {
+            SetExceptionFilter(ExceptionFilter.Active);
+        }
+        else if (Widgets.RadioButtonLabeled(
+            new Rect(inner.x + filterWidth * 2f, filterY, filterWidth, filterHeight),
+            "LillyBodyTextureSelector_ApparelExceptionFilterInactive".Translate(),
+            exceptionFilter == ExceptionFilter.Inactive))
+        {
+            SetExceptionFilter(ExceptionFilter.Inactive);
+        }
 
         EnsureFilteredApparelCache();
-        List<ThingDef> filtered = filteredApparelCache;
-        int activeCount = cachedExceptionCount;
-        Rect countRect = new(inner.x, inner.y + controlsHeight + 3f, inner.width, 22f);
+
+        float actionY = filterY + filterHeight + rowGap;
+        float actionGap = 6f;
+        float actionWidth = (inner.width - actionGap) * 0.5f;
+        Rect selectVisibleRect = new(inner.x, actionY, actionWidth, actionHeight);
+        Rect deselectVisibleRect = new(selectVisibleRect.xMax + actionGap, actionY, actionWidth, actionHeight);
+
+        if (Widgets.ButtonText(
+            selectVisibleRect,
+            "LillyBodyTextureSelector_SelectVisibleApparel".Translate()))
+        {
+            ApplyExceptionToVisibleApparel(true);
+        }
+        TooltipHandler.TipRegion(
+            selectVisibleRect,
+            "LillyBodyTextureSelector_SelectVisibleApparelTooltip".Translate());
+
+        if (Widgets.ButtonText(
+            deselectVisibleRect,
+            "LillyBodyTextureSelector_DeselectVisibleApparel".Translate()))
+        {
+            ApplyExceptionToVisibleApparel(false);
+        }
+        TooltipHandler.TipRegion(
+            deselectVisibleRect,
+            "LillyBodyTextureSelector_DeselectVisibleApparelTooltip".Translate());
+
+        float countY = actionY + actionHeight + rowGap;
+        Rect countRect = new(inner.x, countY, inner.width, countHeight);
         Widgets.Label(
             countRect,
-            "LillyBodyTextureSelector_ApparelExceptionFilteredCount".Translate(filtered.Count, activeCount));
+            "LillyBodyTextureSelector_ApparelExceptionFilteredCount".Translate(
+                filteredApparelCache.Count,
+                cachedExceptionCount));
 
         Rect listRect = new(
             inner.x,
-            countRect.yMax + 3f,
+            countRect.yMax + rowGap,
             inner.width,
-            inner.height - controlsHeight - 31f);
+            inner.yMax - (countRect.yMax + rowGap));
 
         int columns = Mathf.Max(
             1,
             Mathf.FloorToInt((listRect.width - 16f + TileGap) / (TileWidth + TileGap)));
-        int rows = Mathf.CeilToInt(filtered.Count / (float)columns);
+        int rows = Mathf.CeilToInt(filteredApparelCache.Count / (float)columns);
         float viewHeight = Mathf.Max(listRect.height, rows * (TileHeight + TileGap));
         Rect viewRect = new(0f, 0f, listRect.width - 16f, viewHeight);
 
@@ -199,7 +292,7 @@ public sealed class ApparelExceptionSelectorWindow : Window
             for (int column = 0; column < columns; column++)
             {
                 int index = row * columns + column;
-                if (index >= filtered.Count)
+                if (index >= filteredApparelCache.Count)
                     break;
 
                 Rect tileRect = new(
@@ -207,39 +300,73 @@ public sealed class ApparelExceptionSelectorWindow : Window
                     row * (TileHeight + TileGap),
                     TileWidth,
                     TileHeight);
-                DrawApparelTile(tileRect, filtered[index]);
+                DrawApparelTile(tileRect, filteredApparelCache[index]);
             }
         }
 
         Widgets.EndScrollView();
     }
 
+    private void SetExceptionFilter(ExceptionFilter filter)
+    {
+        if (exceptionFilter == filter)
+            return;
+
+        exceptionFilter = filter;
+        hasFilteredApparelCache = false;
+        apparelScrollPosition = Vector2.zero;
+    }
+
     private void EnsureFilteredApparelCache()
     {
         if (hasFilteredApparelCache
             && string.Equals(cachedSelectedModPackageId, selectedModPackageId, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(cachedModSearch, modSearch, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(cachedApparelSearch, apparelSearch, StringComparison.OrdinalIgnoreCase))
+            && string.Equals(cachedApparelSearch, apparelSearch, StringComparison.OrdinalIgnoreCase)
+            && cachedExceptionFilter == exceptionFilter)
             return;
 
         filteredApparelCache = apparelDefs.Where(def =>
-            (string.IsNullOrEmpty(selectedModPackageId)
-                || string.Equals(
-                    GetModPackageId(def),
-                    selectedModPackageId,
-                    StringComparison.OrdinalIgnoreCase))
-            && (string.IsNullOrEmpty(apparelSearch)
+        {
+            bool matchesMod = string.IsNullOrEmpty(selectedModPackageId)
+                || string.Equals(GetModPackageId(def), selectedModPackageId, StringComparison.OrdinalIgnoreCase);
+            if (!matchesMod)
+                return false;
+
+            bool matchesSearch = string.IsNullOrEmpty(apparelSearch)
                 || Contains(def.defName, apparelSearch)
                 || Contains(def.LabelCap.ToString(), apparelSearch)
-                || Contains(GetModName(def), apparelSearch)))
-            .ToList();
+                || Contains(GetModName(def), apparelSearch);
+            if (!matchesSearch)
+                return false;
+
+            bool isExceptionActive = ApparelTextureFallbackUtility.IsApparelExcluded(def);
+            return exceptionFilter switch
+            {
+                ExceptionFilter.Active => isExceptionActive,
+                ExceptionFilter.Inactive => !isExceptionActive,
+                _ => true
+            };
+        }).ToList();
 
         cachedExceptionCount = filteredApparelCache.Count(ApparelTextureFallbackUtility.IsApparelExcluded);
         cachedSelectedModPackageId = selectedModPackageId;
-        cachedModSearch = modSearch;
         cachedApparelSearch = apparelSearch;
+        cachedExceptionFilter = exceptionFilter;
         hasFilteredApparelCache = true;
         apparelScrollPosition = Vector2.zero;
+    }
+
+    private void ApplyExceptionToVisibleApparel(bool active)
+    {
+        if (filteredApparelCache.Count == 0)
+            return;
+
+        string[] visibleDefNames = filteredApparelCache
+            .Select(def => def.defName)
+            .ToArray();
+
+        if (mod.SetApparelExceptionsActive(visibleDefNames, active))
+            hasFilteredApparelCache = false;
     }
 
     private void DrawApparelTile(Rect rect, ThingDef apparelDef)
@@ -293,7 +420,7 @@ public sealed class ApparelExceptionSelectorWindow : Window
         if (Widgets.ButtonInvisible(rect))
         {
             mod.SetApparelExceptionActive(apparelDef.defName, !active);
-            cachedExceptionCount += active ? -1 : 1;
+            hasFilteredApparelCache = false;
         }
     }
 
@@ -311,6 +438,13 @@ public sealed class ApparelExceptionSelectorWindow : Window
     private static string GetModName(ThingDef def)
     {
         return def.modContentPack?.Name ?? "Core";
+    }
+
+    private enum ExceptionFilter
+    {
+        All,
+        Active,
+        Inactive
     }
 
     private sealed class ModEntry

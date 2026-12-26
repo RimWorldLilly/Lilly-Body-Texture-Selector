@@ -80,6 +80,7 @@ Assert-Check ($mod.Contains("Widgets.DrawLineVertical")) "Mod Options uses a ver
 Assert-Check ($mod.Contains("ReapplyApparelGraphicsNow")) "Manual apparel reapply action exists"
 Assert-Check ($mod.Contains("ApparelExceptionSelectorWindow")) "Main settings open a dedicated apparel exception window"
 Assert-Check ($mod.Contains("SetApparelExceptionActive")) "Apparel exception toggles are immediately persisted"
+Assert-Check ($mod.Contains("SetApparelExceptionsActive")) "Bulk apparel exception changes are persisted once per action"
 Assert-Check (-not ($mod.Contains("UsePawnBodyTypeAsLastFallback"))) "Legacy actual-body fallback checkbox is removed from the main UI"
 
 $exceptionWindowPath = Join-Path $modRoot "Source/UI/ApparelExceptionSelectorWindow.cs"
@@ -89,6 +90,12 @@ Assert-Check ($exceptionWindow.Contains("Widgets.ThingIcon")) "Exception selecto
 Assert-Check ($exceptionWindow.Contains("Widgets.ButtonInvisible")) "Clicking an apparel tile toggles its exception"
 Assert-Check ($exceptionWindow.Contains("Widgets.TextField")) "Exception selector supports apparel search"
 Assert-Check ($exceptionWindow.Contains("GroupBy(GetModPackageId)")) "Exception selector groups apparel by source mod"
+Assert-Check ($exceptionWindow.Contains("Listing_Standard")) "Mod choices use the vanilla selectable list instead of button-styled rows"
+Assert-Check (-not ($exceptionWindow.Contains("DrawModButton"))) "Mod list entries are not rendered as buttons"
+Assert-Check ($exceptionWindow.Contains("SelectVisibleApparel")) "Exception selector provides visible-item bulk selection"
+Assert-Check ($exceptionWindow.Contains("ApplyExceptionToVisibleApparel")) "Bulk selection is limited to the filtered visible result set"
+Assert-Check ($exceptionWindow.Contains("ExceptionFilter.Active")) "Exception selector can filter active exceptions"
+Assert-Check ($exceptionWindow.Contains("ExceptionFilter.Inactive")) "Exception selector can filter inactive exceptions"
 Assert-Check ($exceptionWindow.Contains("firstVisibleRow")) "Exception selector only renders visible apparel grid rows"
 Assert-Check ($exceptionWindow.Contains("EnsureFilteredApparelCache")) "Exception selector caches filtered apparel lists"
 

@@ -39,9 +39,17 @@
   <LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>체형 대체 검색을 건너뛰고 각 폰의 원래 체형으로 의류 그래픽을 찾을 의류를 선택합니다.</LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>
   <LillyBodyTextureSelector_ApparelExceptionWindowDescription>의류 이미지를 클릭하면 예외 처리가 켜지거나 꺼집니다. 예외 의류는 이 모드의 체형 대체를 건너뛰고 각 폰의 원래 체형을 사용하는 게임 기본 조회를 따릅니다.</LillyBodyTextureSelector_ApparelExceptionWindowDescription>
   <LillyBodyTextureSelector_ApparelExceptionModFilter>모드 목록</LillyBodyTextureSelector_ApparelExceptionModFilter>
+  <LillyBodyTextureSelector_SearchLabel>검색 :</LillyBodyTextureSelector_SearchLabel>
+  <LillyBodyTextureSelector_ApparelExceptionFilterAll>전체</LillyBodyTextureSelector_ApparelExceptionFilterAll>
+  <LillyBodyTextureSelector_ApparelExceptionFilterActive>예외 적용됨</LillyBodyTextureSelector_ApparelExceptionFilterActive>
+  <LillyBodyTextureSelector_ApparelExceptionFilterInactive>예외 미적용</LillyBodyTextureSelector_ApparelExceptionFilterInactive>
+  <LillyBodyTextureSelector_SelectVisibleApparel>보이는 항목 전체선택</LillyBodyTextureSelector_SelectVisibleApparel>
+  <LillyBodyTextureSelector_DeselectVisibleApparel>보이는 항목 전체해제</LillyBodyTextureSelector_DeselectVisibleApparel>
+  <LillyBodyTextureSelector_SelectVisibleApparelTooltip>현재 모드, 검색어, 예외 상태 필터를 통과해 목록에 보이는 의류만 예외 적용합니다.</LillyBodyTextureSelector_SelectVisibleApparelTooltip>
+  <LillyBodyTextureSelector_DeselectVisibleApparelTooltip>현재 모드, 검색어, 예외 상태 필터를 통과해 목록에 보이는 의류만 예외 해제합니다.</LillyBodyTextureSelector_DeselectVisibleApparelTooltip>
   <LillyBodyTextureSelector_ApparelExceptionSearch>의류 검색</LillyBodyTextureSelector_ApparelExceptionSearch>
   <LillyBodyTextureSelector_ApparelExceptionCount>예외 적용 중: {0}개</LillyBodyTextureSelector_ApparelExceptionCount>
-  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>검색된 의류: {0}개 / 예외 적용: {1}개</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
+  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>표시 의류: {0}개 / 예외 적용: {1}개</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
   <LillyBodyTextureSelector_ApparelExceptionActive>예외 적용 중</LillyBodyTextureSelector_ApparelExceptionActive>
   <LillyBodyTextureSelector_ApparelExceptionInactive>기본 체형 처리</LillyBodyTextureSelector_ApparelExceptionInactive>
   <LillyBodyTextureSelector_ApparelExceptionToggleTooltip>클릭하면 이 의류의 예외 처리가 켜지거나 꺼집니다. 변경은 즉시 저장됩니다.</LillyBodyTextureSelector_ApparelExceptionToggleTooltip>
