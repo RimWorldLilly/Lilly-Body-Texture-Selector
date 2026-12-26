@@ -58,5 +58,14 @@ $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
 Assert-Check ($renderPatch.Contains("PawnRenderNode_Apparel")) "RimWorld 1.7 apparel render tree is patched"
 Assert-Check ($renderPatch.Contains("TryGetGraphicApparel")) "Render-tree patch uses the canonical apparel graphic resolver"
 
+$bodyPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeBodyGraphicPatch.cs"
+$bodyPatch = Get-Content -LiteralPath $bodyPatchPath -Raw
+Assert-Check ($bodyPatch.Contains("PawnRenderNode_Body")) "Pawn body render node is patched"
+Assert-Check ($bodyPatch.Contains("bodyNakedGraphicPath")) "Selected naked body texture path is applied"
+Assert-Check ($bodyPatch.Contains("bodyDessicatedGraphicPath")) "Selected dessicated body texture path is applied"
+Assert-Check (-not ($bodyPatch -match "pawn\\.story\\.bodyType\\s*=")) "Body patch does not modify pawn body type"
+$tattooPatchPath = Join-Path $modRoot "Source/Patches/BodyTattooMaskPatch.cs"
+Assert-Check (Test-Path $tattooPatchPath) "Body tattoo mask patch exists"
+
 Write-Host "Validation passed: $($checks.Count) checks."
 $checks | ForEach-Object { Write-Host " - $_" }

@@ -1,6 +1,12 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.20
+------
+- Fix body texture selection by patching PawnRenderNode_Body.GraphicFor.
+- Apply the selected body path to body tattoos and dessicated bodies when available.
+- Refresh render caches for all loaded pawns, including pawns without apparel.
+
 0.1.19
 ------
 - Add CI validation for repository structure and metadata.

@@ -65,7 +65,7 @@ public sealed class LillyBodyTextureSelectorMod : Mod
 
         foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
         {
-            if (pawn?.apparel == null)
+            if (pawn == null)
                 continue;
 
             try

@@ -21,7 +21,8 @@ Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래�
 
 • 모드별 체형 목록과 바디 텍스처 미리보기
 • 정면 기본 표시, 측면·후면 회전 미리보기
-• 선택한 BodyTypeDef 이름을 RimWorld 1.7 의류 렌더 트리와 레거시 그래픽 조회에 적용
+• 선택한 BodyTypeDef의 실제 바디 텍스처와 몸 문신 마스크에 적용
+• 의류 그래픽 조회에도 같은 체형 기준 적용
 • 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
 • 기본값 복원
 
@@ -38,7 +39,7 @@ Browse BodyTypeDefs supplied by Core and installed mods, then choose the global 
 • Refreshes loaded pawns' apparel graphics immediately after applying
 • Restore native behavior at any time
 
-Important: This mod does not change a pawn's actual body type, gender, body structure, or body rendering. It patches the RimWorld 1.7 apparel render-tree path and the legacy graphic resolver, replacing only the BodyTypeDef used to resolve body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics follow vanilla behavior and do not use a body-type suffix.
+Important: This mod does not change a pawn's actual BodyTypeDef, gender, or body structure. It changes the body texture used by the body render node and uses the same selected BodyTypeDef when resolving body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics follow vanilla behavior and do not use a body-type suffix.
 
 For RimWorld 1.7. Requires Harmony.
 

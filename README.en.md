@@ -9,15 +9,18 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Displays a tile grid of body previews.
 - Starts with the front view and rotates previews through side and back views.
 - Searches by mod name, body label, or Def name.
-- Stores one global apparel texture reference.
-- Rebuilds loaded pawns' apparel graphic records immediately after applying a selection.
+- Replaces the actual body texture and body-tattoo mask with the selected BodyTypeDef paths.
+- Uses the same selected body type as the global apparel texture reference.
+- Invalidates loaded pawns' render graphics immediately after applying a selection, whether or not they wear apparel.
 - Restores native per-pawn behavior when the default option is selected.
 
 ## Scope and implementation
 
 When RimWorld resolves body-type-specific apparel graphics from an apparel wornGraphicPath, it appends the BodyTypeDef.defName as the variant suffix (for example, MyApparel_Thin or MyApparel_Female).
 
-This mod patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel.GraphicsFor, and builds its graphic through ApparelGraphicRecordGetter. Only the BodyTypeDef argument passed to that lookup is replaced. The legacy graphic-record lookup path is patched too, covering callers such as outfit stands. It does not modify pawn.story.bodyType, gender, body structure, or the pawn's actual body graphic. The selected name is used only for apparel texture lookup.
+The actual body texture is replaced at PawnRenderNode_Body.GraphicFor using the selected BodyTypeDef.bodyNakedGraphicPath, and its bodyDessicatedGraphicPath when available. Body-tattoo masks use the same selected body texture path.
+
+This mod also patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel.GraphicsFor, and builds its graphic through ApparelGraphicRecordGetter. Only the BodyTypeDef argument passed to that lookup is replaced. The legacy graphic-record lookup path is patched too, covering callers such as outfit stands. It does not modify pawn.story.bodyType, gender, or body structure. The pawn's displayed body texture itself is intentionally changed. The selected name is used only for apparel texture lookup.
 
 For example, when Thin is selected, pawns whose actual body type is Female, Male, or Hulk will use apparel variants ending in _Thin wherever the apparel uses body-type-specific graphics. This mod does not create, convert, or resize apparel textures. Apparel without a matching variant for the selected Def name may be missing or misaligned; apparel authors must provide the corresponding texture variant.
 
