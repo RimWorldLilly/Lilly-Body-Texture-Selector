@@ -1,6 +1,12 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.26
+------
+- Split Mod Options into two vertical columns.
+- Keep body selection and fallback switches in the left column; move the ordered fallback list to the right column.
+- Add a manual Reapply apparel now button to refresh loaded pawn render graphics.
+
 0.1.25
 ------
 - Add a configurable, ordered apparel body-type texture fallback list.

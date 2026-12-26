@@ -15,6 +15,8 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Checks that a candidate texture asset exists before using it.
 - Optionally checks the pawn's actual body type and the unsuffixed base apparel path.
 - Invalidates loaded pawns' render graphics immediately after applying settings, whether or not they wear apparel.
+- Provides a two-column settings layout: body selection and fallback toggles on the left, ordered fallback list on the right.
+- Adds a Reapply apparel now button to invalidate loaded pawn render graphics and rebuild apparel graphics immediately.
 - Restores native per-pawn behavior when the body type selection is cleared.
 
 ## Scope and implementation
@@ -39,8 +41,9 @@ Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics byp
 1. Open this mod's settings and choose the body texture reference.
 2. Select the source mod in the left pane.
 3. Select a body type from the tile grid and press Apply.
-4. In the same mod settings page, add body types to the apparel fallback list.
-5. Use the up and down controls to change their priority. Remove entries that are not needed.
+4. Add body types to the fallback list in the right column.
+5. Use the up and down controls in the right column to change priority, and remove entries that are not needed.
+6. Use Reapply apparel now in the left column to rebuild loaded pawns' apparel graphics.
 
 The fallback defaults search the selected body type first, then any configured list, then the pawn's actual body type, and finally the unsuffixed base path. Restoring fallback defaults does not clear the selected body texture reference. Use default in the body selector itself to clear that global selection.
 

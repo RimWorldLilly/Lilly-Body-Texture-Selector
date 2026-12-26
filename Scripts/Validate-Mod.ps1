@@ -73,6 +73,8 @@ Assert-Check ($mod.Contains("OpenFallbackBodyTypeMenu")) "Fallback list can add 
 Assert-Check ($mod.Contains("TooltipHandler.TipRegion")) "Fallback controls have tooltips"
 Assert-Check ($mod.Contains("ResetFallbackSettings")) "Fallback list can restore defaults"
 Assert-Check ($mod.Contains("RefreshLoadedApparelGraphics")) "Settings changes refresh loaded pawn graphics"
+Assert-Check ($mod.Contains("Widgets.DrawLineVertical")) "Mod Options uses a vertical two-column split"
+Assert-Check ($mod.Contains("ReapplyApparelGraphicsNow")) "Manual apparel reapply action exists"
 
 $renderPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs"
 $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw

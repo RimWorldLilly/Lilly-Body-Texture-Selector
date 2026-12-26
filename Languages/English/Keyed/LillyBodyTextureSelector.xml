@@ -18,15 +18,21 @@
   <LillyBodyTextureSelector_Reset>Use default</LillyBodyTextureSelector_Reset>
   <LillyBodyTextureSelector_Cancel>Cancel</LillyBodyTextureSelector_Cancel>
   <LillyBodyTextureSelector_Apply>Apply</LillyBodyTextureSelector_Apply>
-  <LillyBodyTextureSelector_UseSelectedBodyTypeFirst>Search the selected body type first</LillyBodyTextureSelector_UseSelectedBodyTypeFirst>
+  <LillyBodyTextureSelector_UseSelectedBodyTypeFirst>Try selected body type first</LillyBodyTextureSelector_UseSelectedBodyTypeFirst>
   <LillyBodyTextureSelector_FallbackOrder>Apparel body-type fallback order</LillyBodyTextureSelector_FallbackOrder>
   <LillyBodyTextureSelector_AddFallbackBodyType>Add body type</LillyBodyTextureSelector_AddFallbackBodyType>
   <LillyBodyTextureSelector_FallbackOrderEmpty>No fallback body types are registered. Add body types to define the search order.</LillyBodyTextureSelector_FallbackOrderEmpty>
   <LillyBodyTextureSelector_MoveFallbackUp>Move this body type one position earlier in the search order.</LillyBodyTextureSelector_MoveFallbackUp>
   <LillyBodyTextureSelector_MoveFallbackDown>Move this body type one position later in the search order.</LillyBodyTextureSelector_MoveFallbackDown>
   <LillyBodyTextureSelector_RemoveFallback>Remove this body type from the fallback list.</LillyBodyTextureSelector_RemoveFallback>
-  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>Search the pawn's actual body type as the last candidate</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>
-  <LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>Use the base apparel texture path when no body-type variant exists</LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>
+  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>Include pawn's actual body type</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>
+  <LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>Also search base apparel texture</LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>
   <LillyBodyTextureSelector_ResetFallbackSettings>Restore fallback defaults</LillyBodyTextureSelector_ResetFallbackSettings>
   <LillyBodyTextureSelector_MissingFallbackBodyType>Missing body type: {0}</LillyBodyTextureSelector_MissingFallbackBodyType>
+  <LillyBodyTextureSelector_FallbackOrderHint>Texture variants are checked from top to bottom. Actual-body and base-path options are on the left.</LillyBodyTextureSelector_FallbackOrderHint>
+  <LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>Try the apparel variant with the selected BodyTypeDef suffix before other body types.</LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>
+  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>When the selected type and custom list have no texture, try the pawn's original body type.</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>
+  <LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>Try the apparel's unsuffixed wornGraphicPath as the final texture fallback.</LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>
+  <LillyBodyTextureSelector_ReapplyApparelNow>Reapply apparel now</LillyBodyTextureSelector_ReapplyApparelNow>
+  <LillyBodyTextureSelector_ReapplyApparelNowTooltip>Save the current body and fallback settings again, then immediately rebuild apparel graphics for loaded pawns.</LillyBodyTextureSelector_ReapplyApparelNowTooltip>
 </LanguageData>

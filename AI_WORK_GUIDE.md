@@ -22,7 +22,9 @@
 - PawnRenderNode_Body.GraphicFor에서 선택한 BodyTypeDef의 bodyNakedGraphicPath/bodyDessicatedGraphicPath를 실제 바디 그래픽에 적용한다. 폰의 story.bodyType은 수정하지 않는다.
 - TattooDef의 몸 문신 마스크도 선택한 바디 경로를 사용한다.
 - RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용한다.
+- 모드 설정 UI는 세로 구분선으로 좌우 2열로 나눈다. 왼쪽은 현재 바디 체형 선택과 fallback 옵션 및 '의상 즉시 재적용' 버튼, 오른쪽은 대체 체형 목록과 추가·순서 변경·삭제·초기화 UI를 배치한다.
 - ApparelGraphicRecordGetter.TryGetGraphicApparel에서 선택 체형, 사용자 지정 fallback 목록, 전달된 폰 체형, 기본 wornGraphicPath 순서로 의류 텍스처 존재 여부를 확인한다. 각 fallback은 설정으로 켜고 끌 수 있다.
+- '의상 즉시 재적용' 버튼은 설정을 저장하고 텍스처 존재 캐시를 비운 뒤 로드된 폰 전부에 PawnRenderer.SetAllGraphicsDirty()를 호출한다.
 - 텍스처 확인은 Graphic_Multi와 동일하게 north/east/south/west 방향 텍스처 또는 기본 경로 텍스처 중 하나라도 존재하는지 검사한다. 캐시된 경로 검사 결과를 사용한다.
 - 사용자 지정 fallback 목록은 BodyTypeDef.defName 문자열로 저장한다. 순서 변경, 추가, 삭제는 모드 설정 화면에서 수행한다.
 - 기본 경로 fallback 그래픽은 vanilla 스타일 셰이더, 의류 drawSize와 DrawColor를 유지한다.

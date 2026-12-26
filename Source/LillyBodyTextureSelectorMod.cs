@@ -39,16 +39,40 @@ public sealed class LillyBodyTextureSelectorMod : Mod
     public override void DoSettingsWindowContents(Rect inRect)
     {
         bool settingsChanged = false;
-        const float descriptionHeight = 38f;
-        const float selectionRowHeight = 32f;
-        const float selectedFirstHeight = 28f;
-        const float headerHeight = 28f;
-        const float footerHeight = 58f;
+        const float columnGap = 12f;
+        const float panelPadding = 9f;
 
-        float y = inRect.y;
-        Widgets.Label(new Rect(inRect.x, y, inRect.width, descriptionHeight),
+        float columnWidth = (inRect.width - columnGap) * 0.5f;
+        Rect leftColumn = new(inRect.x, inRect.y, columnWidth, inRect.height);
+        Rect rightColumn = new(leftColumn.xMax + columnGap, inRect.y, columnWidth, inRect.height);
+
+        Widgets.DrawMenuSection(leftColumn);
+        Widgets.DrawMenuSection(rightColumn);
+        Widgets.DrawLineVertical(
+            leftColumn.xMax + columnGap * 0.5f,
+            inRect.y + 4f,
+            inRect.height - 8f);
+
+        DrawPrimarySettings(leftColumn.ContractedBy(panelPadding), ref settingsChanged);
+        DrawFallbackSettings(rightColumn.ContractedBy(panelPadding));
+
+        if (settingsChanged)
+            SaveAndRefreshApparelSettings();
+    }
+
+    private void DrawPrimarySettings(Rect rect, ref bool settingsChanged)
+    {
+        float y = rect.y;
+        const float rowGap = 7f;
+        const float descriptionHeight = 55f;
+        const float selectionHeight = 48f;
+        const float selectorButtonHeight = 34f;
+        const float checkboxHeight = 42f;
+
+        Widgets.Label(
+            new Rect(rect.x, y, rect.width, descriptionHeight),
             "LillyBodyTextureSelector_SettingsDescription".Translate());
-        y += descriptionHeight + 2f;
+        y += descriptionHeight + rowGap;
 
         BodyTypeDef selected = SelectedBodyType;
         string selectedLabel = selected == null
@@ -57,67 +81,116 @@ public sealed class LillyBodyTextureSelectorMod : Mod
                 : "LillyBodyTextureSelector_MissingSelection".Translate(Settings.SelectedBodyTypeDefName).ToString())
             : string.Format("{0} ({1})", selected.LabelCap, selected.defName);
 
-        float openButtonWidth = Mathf.Min(220f, inRect.width * 0.38f);
-        Rect currentSelectionRect = new(inRect.x, y, inRect.width - openButtonWidth - 8f, selectionRowHeight);
-        Widgets.Label(currentSelectionRect, "LillyBodyTextureSelector_CurrentSelection".Translate(selectedLabel));
+        Rect currentSelectionRect = new(rect.x, y, rect.width, selectionHeight);
+        Widgets.Label(
+            currentSelectionRect,
+            "LillyBodyTextureSelector_CurrentSelection".Translate(selectedLabel));
+        TooltipHandler.TipRegion(currentSelectionRect, selectedLabel);
+        y += selectionHeight;
 
-        Rect openButtonRect = new(currentSelectionRect.xMax + 8f, y, openButtonWidth, selectionRowHeight);
-        if (Widgets.ButtonText(openButtonRect, "LillyBodyTextureSelector_OpenSelector".Translate()))
+        Rect selectorButtonRect = new(rect.x, y, rect.width, selectorButtonHeight);
+        if (Widgets.ButtonText(
+            selectorButtonRect,
+            "LillyBodyTextureSelector_OpenSelector".Translate()))
+        {
             Find.WindowStack.Add(new BodyTypeSelectorWindow(this));
-        y += selectionRowHeight + 4f;
+        }
+        y += selectorButtonHeight + rowGap * 2f;
 
         bool selectedFirstBefore = Settings.UseSelectedBodyTypeFirst;
-        Widgets.CheckboxLabeled(new Rect(inRect.x, y, inRect.width, selectedFirstHeight),
+        Rect selectedFirstRect = new(rect.x, y, rect.width, checkboxHeight);
+        Widgets.CheckboxLabeled(
+            selectedFirstRect,
             "LillyBodyTextureSelector_UseSelectedBodyTypeFirst".Translate(),
             ref Settings.UseSelectedBodyTypeFirst);
+        TooltipHandler.TipRegion(
+            selectedFirstRect,
+            "LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip".Translate());
         settingsChanged |= selectedFirstBefore != Settings.UseSelectedBodyTypeFirst;
-        y += selectedFirstHeight + 2f;
+        y += checkboxHeight + rowGap;
 
-        Rect fallbackHeader = new(inRect.x, y, inRect.width - 132f, headerHeight);
-        Widgets.Label(fallbackHeader, "LillyBodyTextureSelector_FallbackOrder".Translate());
-        Rect addButton = new(inRect.xMax - 124f, y, 124f, headerHeight);
-        if (Widgets.ButtonText(addButton, "LillyBodyTextureSelector_AddFallbackBodyType".Translate()))
-            OpenFallbackBodyTypeMenu();
-        y += headerHeight + 2f;
-
-        float listHeight = Mathf.Max(52f, inRect.yMax - y - footerHeight);
-        Rect listRect = new(inRect.x, y, inRect.width, listHeight);
-        DrawFallbackBodyTypeList(listRect, ref settingsChanged);
-
-        float footerY = listRect.yMax + 4f;
         bool actualBodyBefore = Settings.UsePawnBodyTypeAsLastFallback;
-        Widgets.CheckboxLabeled(new Rect(inRect.x, footerY, inRect.width, 25f),
+        Rect actualBodyRect = new(rect.x, y, rect.width, checkboxHeight);
+        Widgets.CheckboxLabeled(
+            actualBodyRect,
             "LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback".Translate(),
             ref Settings.UsePawnBodyTypeAsLastFallback);
+        TooltipHandler.TipRegion(
+            actualBodyRect,
+            "LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip".Translate());
         settingsChanged |= actualBodyBefore != Settings.UsePawnBodyTypeAsLastFallback;
+        y += checkboxHeight + rowGap;
 
         bool basePathBefore = Settings.UseBaseGraphicPathAsFallback;
-        float resetWidth = Mathf.Min(190f, inRect.width * 0.34f);
-        Rect basePathRect = new(inRect.x, footerY + 27f, inRect.width - resetWidth - 8f, 27f);
-        Widgets.CheckboxLabeled(basePathRect,
+        Rect basePathRect = new(rect.x, y, rect.width, checkboxHeight);
+        Widgets.CheckboxLabeled(
+            basePathRect,
             "LillyBodyTextureSelector_UseBaseGraphicPathAsFallback".Translate(),
             ref Settings.UseBaseGraphicPathAsFallback);
+        TooltipHandler.TipRegion(
+            basePathRect,
+            "LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip".Translate());
         settingsChanged |= basePathBefore != Settings.UseBaseGraphicPathAsFallback;
+        y += checkboxHeight + rowGap * 2f;
 
-        Rect resetRect = new(inRect.xMax - resetWidth, footerY + 27f, resetWidth, 27f);
+        Rect reapplyRect = new(rect.x, y, rect.width, selectorButtonHeight);
+        if (Widgets.ButtonText(
+            reapplyRect,
+            "LillyBodyTextureSelector_ReapplyApparelNow".Translate()))
+        {
+            ReapplyApparelGraphicsNow();
+        }
+        TooltipHandler.TipRegion(
+            reapplyRect,
+            "LillyBodyTextureSelector_ReapplyApparelNowTooltip".Translate());
+    }
+
+    private void DrawFallbackSettings(Rect rect)
+    {
+        const float headerHeight = 32f;
+        const float descriptionHeight = 48f;
+        const float resetHeight = 34f;
+        const float gap = 6f;
+
+        float addButtonWidth = Mathf.Min(104f, rect.width * 0.44f);
+        Rect headerLabel = new(rect.x, rect.y, rect.width - addButtonWidth - gap, headerHeight);
+        Widgets.Label(headerLabel, "LillyBodyTextureSelector_FallbackOrder".Translate());
+
+        Rect addButton = new(rect.xMax - addButtonWidth, rect.y, addButtonWidth, headerHeight);
+        if (Widgets.ButtonText(addButton, "LillyBodyTextureSelector_AddFallbackBodyType".Translate()))
+            OpenFallbackBodyTypeMenu();
+
+        Rect descriptionRect = new(
+            rect.x,
+            headerLabel.yMax + 2f,
+            rect.width,
+            descriptionHeight);
+        Widgets.Label(descriptionRect, "LillyBodyTextureSelector_FallbackOrderHint".Translate());
+
+        float resetY = rect.yMax - resetHeight;
+        Rect resetRect = new(rect.x, resetY, rect.width, resetHeight);
         if (Widgets.ButtonText(resetRect, "LillyBodyTextureSelector_ResetFallbackSettings".Translate()))
         {
             Settings.UseSelectedBodyTypeFirst = true;
             Settings.ApparelBodyTypeFallbackDefNames.Clear();
             Settings.UsePawnBodyTypeAsLastFallback = true;
             Settings.UseBaseGraphicPathAsFallback = true;
-            settingsChanged = true;
-        }
-
-        if (settingsChanged)
             SaveAndRefreshApparelSettings();
+        }
+        TooltipHandler.TipRegion(
+            resetRect,
+            "LillyBodyTextureSelector_ResetFallbackSettingsTooltip".Translate());
+
+        float listY = descriptionRect.yMax + gap;
+        float listHeight = Mathf.Max(48f, resetY - gap - listY);
+        DrawFallbackBodyTypeList(new Rect(rect.x, listY, rect.width, listHeight));
     }
 
-    private void DrawFallbackBodyTypeList(Rect rect, ref bool settingsChanged)
+    private void DrawFallbackBodyTypeList(Rect rect)
     {
         Widgets.DrawMenuSection(rect);
-        Rect inner = rect.ContractedBy(6f);
-        const float rowHeight = 31f;
+        Rect inner = rect.ContractedBy(5f);
+        const float rowHeight = 32f;
         List<string> fallbackNames = Settings.ApparelBodyTypeFallbackDefNames
             ?? (Settings.ApparelBodyTypeFallbackDefNames = new List<string>());
         float viewHeight = Mathf.Max(inner.height, fallbackNames.Count * rowHeight);
@@ -126,7 +199,8 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         Widgets.BeginScrollView(inner, ref apparelFallbackScrollPosition, viewRect);
         if (fallbackNames.Count == 0)
         {
-            Widgets.Label(new Rect(4f, 3f, viewRect.width - 8f, rowHeight),
+            Widgets.Label(
+                new Rect(4f, 3f, viewRect.width - 8f, rowHeight * 2f),
                 "LillyBodyTextureSelector_FallbackOrderEmpty".Translate());
         }
         else
@@ -134,12 +208,13 @@ public sealed class LillyBodyTextureSelectorMod : Mod
             for (int index = 0; index < fallbackNames.Count; index++)
             {
                 Rect rowRect = new(0f, index * rowHeight, viewRect.width, rowHeight);
-                const float buttonWidth = 30f;
-                const float buttonGap = 4f;
-                float buttonsWidth = buttonWidth * 3f + buttonGap * 2f;
-                float labelWidth = Mathf.Max(60f, rowRect.width - buttonsWidth - 38f);
+                const float buttonWidth = 24f;
+                const float buttonGap = 3f;
+                float controlsWidth = buttonWidth * 3f + buttonGap * 2f;
+                float labelWidth = Mathf.Max(40f, rowRect.width - controlsWidth - 30f);
 
-                Widgets.Label(new Rect(rowRect.x + 2f, rowRect.y, 27f, rowHeight),
+                Widgets.Label(
+                    new Rect(rowRect.x + 1f, rowRect.y, 25f, rowHeight),
                     (index + 1).ToString() + ".");
 
                 string defName = fallbackNames[index];
@@ -148,31 +223,33 @@ public sealed class LillyBodyTextureSelectorMod : Mod
                     : DefDatabase<BodyTypeDef>.GetNamedSilentFail(defName);
                 string label = bodyType == null
                     ? "LillyBodyTextureSelector_MissingFallbackBodyType".Translate(defName).ToString()
-                    : string.Format("{0} ({1}) - {2}",
-                        bodyType.LabelCap, bodyType.defName, bodyType.modContentPack?.Name ?? "Core");
+                    : string.Format("{0} ({1})", bodyType.LabelCap, bodyType.defName);
 
+                Rect labelRect = new(rowRect.x + 26f, rowRect.y, labelWidth, rowHeight);
                 Text.Font = GameFont.Tiny;
-                Widgets.Label(new Rect(rowRect.x + 30f, rowRect.y, labelWidth, rowHeight), label);
+                Widgets.Label(labelRect, label);
                 Text.Font = GameFont.Small;
+                TooltipHandler.TipRegion(labelRect, label);
 
-                float controlsX = rowRect.xMax - buttonsWidth;
-                Rect upRect = new(controlsX, rowRect.y + 1f, buttonWidth, rowHeight - 2f);
-                Rect downRect = new(controlsX + buttonWidth + buttonGap, rowRect.y + 1f, buttonWidth, rowHeight - 2f);
-                Rect removeRect = new(controlsX + (buttonWidth + buttonGap) * 2f, rowRect.y + 1f, buttonWidth, rowHeight - 2f);
+                float controlsX = rowRect.xMax - controlsWidth;
+                Rect upRect = new(controlsX, rowRect.y + 2f, buttonWidth, rowHeight - 4f);
+                Rect downRect = new(controlsX + buttonWidth + buttonGap, rowRect.y + 2f, buttonWidth, rowHeight - 4f);
+                Rect removeRect = new(controlsX + (buttonWidth + buttonGap) * 2f, rowRect.y + 2f, buttonWidth, rowHeight - 4f);
 
-                if (Widgets.ButtonText(upRect, index > 0 ? "▲" : " ") && index > 0)
+                if (Widgets.ButtonText(upRect, "▲") && index > 0)
                 {
-                    (fallbackNames[index - 1], fallbackNames[index]) = (fallbackNames[index], fallbackNames[index - 1]);
-                    settingsChanged = true;
+                    (fallbackNames[index - 1], fallbackNames[index]) =
+                        (fallbackNames[index], fallbackNames[index - 1]);
+                    SaveAndRefreshApparelSettings();
                     break;
                 }
                 TooltipHandler.TipRegion(upRect, "LillyBodyTextureSelector_MoveFallbackUp".Translate());
 
-                if (Widgets.ButtonText(downRect, index < fallbackNames.Count - 1 ? "▼" : " ")
-                    && index < fallbackNames.Count - 1)
+                if (Widgets.ButtonText(downRect, "▼") && index < fallbackNames.Count - 1)
                 {
-                    (fallbackNames[index + 1], fallbackNames[index]) = (fallbackNames[index], fallbackNames[index + 1]);
-                    settingsChanged = true;
+                    (fallbackNames[index + 1], fallbackNames[index]) =
+                        (fallbackNames[index], fallbackNames[index + 1]);
+                    SaveAndRefreshApparelSettings();
                     break;
                 }
                 TooltipHandler.TipRegion(downRect, "LillyBodyTextureSelector_MoveFallbackDown".Translate());
@@ -180,7 +257,7 @@ public sealed class LillyBodyTextureSelectorMod : Mod
                 if (Widgets.ButtonText(removeRect, "X"))
                 {
                     fallbackNames.RemoveAt(index);
-                    settingsChanged = true;
+                    SaveAndRefreshApparelSettings();
                     break;
                 }
                 TooltipHandler.TipRegion(removeRect, "LillyBodyTextureSelector_RemoveFallback".Translate());
@@ -223,6 +300,13 @@ public sealed class LillyBodyTextureSelectorMod : Mod
     }
 
     private void SaveAndRefreshApparelSettings()
+    {
+        WriteSettings();
+        ApparelTextureFallbackUtility.ClearTextureCache();
+        RefreshLoadedApparelGraphics();
+    }
+
+    private void ReapplyApparelGraphicsNow()
     {
         WriteSettings();
         ApparelTextureFallbackUtility.ClearTextureCache();
