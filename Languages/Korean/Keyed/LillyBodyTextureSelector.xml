@@ -41,8 +41,8 @@
   <LillyBodyTextureSelector_ApparelExceptionModFilter>모드 목록</LillyBodyTextureSelector_ApparelExceptionModFilter>
   <LillyBodyTextureSelector_SearchLabel>검색 :</LillyBodyTextureSelector_SearchLabel>
   <LillyBodyTextureSelector_ApparelExceptionFilterAll>전체</LillyBodyTextureSelector_ApparelExceptionFilterAll>
-  <LillyBodyTextureSelector_ApparelExceptionFilterActive>예외 적용됨</LillyBodyTextureSelector_ApparelExceptionFilterActive>
-  <LillyBodyTextureSelector_ApparelExceptionFilterInactive>예외 미적용</LillyBodyTextureSelector_ApparelExceptionFilterInactive>
+  <LillyBodyTextureSelector_ApparelExceptionFilterActive>선택됨</LillyBodyTextureSelector_ApparelExceptionFilterActive>
+  <LillyBodyTextureSelector_ApparelExceptionFilterInactive>선택 안 됨</LillyBodyTextureSelector_ApparelExceptionFilterInactive>
   <LillyBodyTextureSelector_SelectVisibleApparel>보이는 항목 전체선택</LillyBodyTextureSelector_SelectVisibleApparel>
   <LillyBodyTextureSelector_DeselectVisibleApparel>보이는 항목 전체해제</LillyBodyTextureSelector_DeselectVisibleApparel>
   <LillyBodyTextureSelector_SelectVisibleApparelTooltip>현재 모드, 검색어, 예외 상태 필터를 통과해 목록에 보이는 의류만 예외 적용합니다.</LillyBodyTextureSelector_SelectVisibleApparelTooltip>

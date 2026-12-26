@@ -16,7 +16,7 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - When Character Editor is installed, its separate apparel compatibility check uses the same selected body type and fallback order. Character Editor remains optional.
 - A dedicated apparel exception window shows mod choices as native selectable list rows and apparel as a mod-filtered icon grid.
 - Mod choice rows are not rendered as buttons. Clicking an apparel tile immediately toggles and saves its fallback exception.
-- Filters show all apparel, active exceptions, or apparel without exceptions. Select all visible and deselect all visible affect only items matching the current mod, search, and status filters.
+- Filters show all apparel, selected exceptions, or unselected apparel. Select all visible and deselect all visible affect only items matching the current mod, search, and status filters.
 - Bulk changes save settings and refresh loaded pawn graphics once per action.
 - Filtered results are cached and only visible grid rows are drawn to reduce UI work with large apparel lists.
 - Provides the pawn's original body type as a movable special entry in the ordered fallback list, and optionally checks the unsuffixed base apparel path.

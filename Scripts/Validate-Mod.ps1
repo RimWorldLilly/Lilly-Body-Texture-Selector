@@ -96,6 +96,8 @@ Assert-Check ($exceptionWindow.Contains("SelectVisibleApparel")) "Exception sele
 Assert-Check ($exceptionWindow.Contains("ApplyExceptionToVisibleApparel")) "Bulk selection is limited to the filtered visible result set"
 Assert-Check ($exceptionWindow.Contains("ExceptionFilter.Active")) "Exception selector can filter active exceptions"
 Assert-Check ($exceptionWindow.Contains("ExceptionFilter.Inactive")) "Exception selector can filter inactive exceptions"
+Assert-Check ($exceptionWindow.Contains("EnsureExceptionNameCache")) "Exception state lookups use a cached HashSet"
+Assert-Check ($exceptionWindow.Contains("HashSet<string>")) "Exception state membership checks are constant-time set lookups"
 Assert-Check ($exceptionWindow.Contains("firstVisibleRow")) "Exception selector only renders visible apparel grid rows"
 Assert-Check ($exceptionWindow.Contains("EnsureFilteredApparelCache")) "Exception selector caches filtered apparel lists"
 

@@ -31,6 +31,8 @@ public sealed class ApparelExceptionSelectorWindow : Window
     private string cachedApparelSearch = string.Empty;
     private ExceptionFilter cachedExceptionFilter;
     private ExceptionFilter exceptionFilter;
+    private HashSet<string> cachedExceptionNames = new(StringComparer.OrdinalIgnoreCase);
+    private bool hasExceptionNameCache;
     private int cachedExceptionCount;
     private bool hasFilteredApparelCache;
 
@@ -339,7 +341,7 @@ public sealed class ApparelExceptionSelectorWindow : Window
             if (!matchesSearch)
                 return false;
 
-            bool isExceptionActive = ApparelTextureFallbackUtility.IsApparelExcluded(def);
+            bool isExceptionActive = IsExceptionActive(def);
             return exceptionFilter switch
             {
                 ExceptionFilter.Active => isExceptionActive,
@@ -348,7 +350,7 @@ public sealed class ApparelExceptionSelectorWindow : Window
             };
         }).ToList();
 
-        cachedExceptionCount = filteredApparelCache.Count(ApparelTextureFallbackUtility.IsApparelExcluded);
+        cachedExceptionCount = filteredApparelCache.Count(IsExceptionActive);
         cachedSelectedModPackageId = selectedModPackageId;
         cachedApparelSearch = apparelSearch;
         cachedExceptionFilter = exceptionFilter;
@@ -366,12 +368,38 @@ public sealed class ApparelExceptionSelectorWindow : Window
             .ToArray();
 
         if (mod.SetApparelExceptionsActive(visibleDefNames, active))
+        {
+            hasExceptionNameCache = false;
             hasFilteredApparelCache = false;
+        }
+    }
+
+    private void EnsureExceptionNameCache()
+    {
+        if (hasExceptionNameCache)
+            return;
+
+        List<string> names = LillyBodyTextureSelectorMod.Settings?.ExcludedApparelDefNames;
+        cachedExceptionNames = names == null
+            ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(
+                names.Where(name => !string.IsNullOrWhiteSpace(name)),
+                StringComparer.OrdinalIgnoreCase);
+        hasExceptionNameCache = true;
+    }
+
+    private bool IsExceptionActive(ThingDef apparelDef)
+    {
+        if (apparelDef == null || string.IsNullOrWhiteSpace(apparelDef.defName))
+            return false;
+
+        EnsureExceptionNameCache();
+        return cachedExceptionNames.Contains(apparelDef.defName);
     }
 
     private void DrawApparelTile(Rect rect, ThingDef apparelDef)
     {
-        bool active = ApparelTextureFallbackUtility.IsApparelExcluded(apparelDef);
+        bool active = IsExceptionActive(apparelDef);
         Widgets.DrawBoxSolid(
             rect,
             active
@@ -420,6 +448,7 @@ public sealed class ApparelExceptionSelectorWindow : Window
         if (Widgets.ButtonInvisible(rect))
         {
             mod.SetApparelExceptionActive(apparelDef.defName, !active);
+            hasExceptionNameCache = false;
             hasFilteredApparelCache = false;
         }
     }

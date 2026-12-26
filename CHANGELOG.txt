@@ -5,6 +5,7 @@
 - Add select all visible and deselect all visible actions scoped to the current mod, search, and status filters.
 - Apply bulk exception changes with one settings save and one loaded-pawn graphics refresh.
 - Cache the filtered mod list and apparel grid separately.
+- Cache selected Def names in a HashSet to avoid repeatedly scanning the exception list while drawing visible tiles.
 - Update the cumulative patch version to match the repository commit count.
 
 v0.1.39
