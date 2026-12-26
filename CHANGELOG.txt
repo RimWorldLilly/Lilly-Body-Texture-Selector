@@ -1,7 +1,7 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
-0.1.26
+0.1.28
 ------
 - Split Mod Options into two vertical columns.
 - Keep body selection and fallback switches in the left column; move the ordered fallback list to the right column.
