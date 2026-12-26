@@ -11,5 +11,6 @@ Lilly Body Texture Selector - Changelog
 - Discover BodyTypeDef entries from Core and installed mods.
 - Add mod-filtered body preview grid with front, side, and back views.
 - Add global apparel texture-reference selection without changing pawn body attributes.
+- Patch the RimWorld 1.7 PawnRenderNode_Apparel graphics path as well as the legacy graphic-record resolver.
 - Refresh loaded apparel graphic records when the selection is applied.
 - Add Korean and English localization, build script, CI workflow, and documentation.
