@@ -12,6 +12,7 @@ RimWorld 1.7에서 모든 설치 모드의 BodyTypeDef를 검색하고, 실제 �
 - 같은 체형을 전역 의류 그래픽 참조로도 사용합니다.
 - 선택 체형의 의류 텍스처가 없을 때 사용할 대체 체형과 검색 순서를 설정할 수 있습니다.
 - 의류 체형 대체는 실제 텍스처 파일을 확인한 뒤 다음 후보로 이동합니다.
+- Character Editor가 설치되어 있으면 Character Editor의 자체 의상 호환성 검사에도 동일한 선택 체형과 fallback 순서를 적용합니다. Character Editor는 필수 의존성이 아닙니다.
 - 옵션에 따라 폰의 실제 체형과 접미사가 없는 기본 의류 텍스처 경로까지 대체 후보로 검색합니다.
 - 설정 적용 시 의류 착용 여부와 관계없이 로드된 폰의 렌더 그래픽 캐시를 무효화하여 변경을 즉시 반영합니다.
 - 모드 설정은 좌우 2열로 구성되며, 왼쪽에 바디 선택과 옵션, 오른쪽에 대체 체형 목록을 표시합니다.
@@ -24,7 +25,7 @@ RimWorld는 의류의 wornGraphicPath에 체형별 그래픽 변형을 사용할
 
 실제 바디 텍스처는 PawnRenderNode_Body.GraphicFor에서 선택한 BodyTypeDef의 bodyNakedGraphicPath를 사용하도록 교체합니다. 썩지 않은 바디뿐 아니라 제공되는 경우 bodyDessicatedGraphicPath도 선택 체형에 맞춥니다. 몸 문신의 마스크도 같은 바디 경로를 사용합니다.
 
-RimWorld 1.7의 실제 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor도 패치해 ApparelGraphicRecordGetter를 통해 의류 그래픽을 생성하며, 구형 그래픽 레코드 조회 경로도 함께 패치합니다. 따라서 전시대 등 기존 API 사용자에게도 동일한 fallback 규칙이 적용됩니다.
+RimWorld 1.7의 실제 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor도 패치해 ApparelGraphicRecordGetter를 통해 의류 그래픽을 생성하며, 구형 그래픽 레코드 조회 경로도 함께 패치합니다. 따라서 전시대 등 기존 API 사용자에게도 동일한 fallback 규칙이 적용됩니다. Character Editor의 `ApparelTool.GetApparelPath`도 선택적으로 패치하여, Character Editor가 의상 착용 전에 수행하는 별도 텍스처 검사가 전역 선택 체형 및 fallback 순서를 따르도록 합니다. Character Editor가 설치되지 않은 경우 이 패치는 적용되지 않으며 추가 의존성도 요구하지 않습니다.
 
 ### 의류 텍스처 대체 순서
 

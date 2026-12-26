@@ -17,14 +17,24 @@ internal static class ApparelTextureFallbackUtility
         out BodyTypeDef resolvedBodyType)
     {
         resolvedBodyType = null;
+        return apparel != null
+            && TryResolveBodyType(apparel.WornGraphicPath, originalBodyType, out resolvedBodyType);
+    }
+
+    public static bool TryResolveBodyType(
+        string wornGraphicPath,
+        BodyTypeDef originalBodyType,
+        out BodyTypeDef resolvedBodyType)
+    {
+        resolvedBodyType = null;
         LillyBodyTextureSelectorSettings settings = LillyBodyTextureSelectorMod.Settings;
-        if (apparel == null || settings == null)
+        if (string.IsNullOrWhiteSpace(wornGraphicPath) || settings == null)
             return false;
 
         HashSet<string> visitedDefNames = new(StringComparer.OrdinalIgnoreCase);
 
         if (settings.UseSelectedBodyTypeFirst
-            && TryCandidate(apparel, LillyBodyTextureSelectorMod.SelectedBodyType,
+            && TryCandidate(wornGraphicPath, LillyBodyTextureSelectorMod.SelectedBodyType,
                 visitedDefNames, out resolvedBodyType))
             return true;
 
@@ -36,20 +46,20 @@ internal static class ApparelTextureFallbackUtility
                     continue;
 
                 BodyTypeDef fallbackBodyType = DefDatabase<BodyTypeDef>.GetNamedSilentFail(defName);
-                if (TryCandidate(apparel, fallbackBodyType, visitedDefNames, out resolvedBodyType))
+                if (TryCandidate(wornGraphicPath, fallbackBodyType, visitedDefNames, out resolvedBodyType))
                     return true;
             }
         }
 
         if (settings.UsePawnBodyTypeAsLastFallback
-            && TryCandidate(apparel, originalBodyType, visitedDefNames, out resolvedBodyType))
+            && TryCandidate(wornGraphicPath, originalBodyType, visitedDefNames, out resolvedBodyType))
             return true;
 
         return false;
     }
 
     private static bool TryCandidate(
-        Apparel apparel,
+        string wornGraphicPath,
         BodyTypeDef candidate,
         HashSet<string> visitedDefNames,
         out BodyTypeDef resolvedBodyType)
@@ -60,7 +70,7 @@ internal static class ApparelTextureFallbackUtility
             || !visitedDefNames.Add(candidate.defName))
             return false;
 
-        string candidatePath = apparel.WornGraphicPath + "_" + candidate.defName;
+        string candidatePath = wornGraphicPath + "_" + candidate.defName;
         if (!HasGraphicTexture(candidatePath))
             return false;
 

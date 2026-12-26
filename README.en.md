@@ -13,6 +13,7 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Uses the same selected body type as the global apparel texture reference.
 - Configure an ordered apparel fallback list when an apparel item lacks the selected body-type variant.
 - Checks that a candidate texture asset exists before using it.
+- When Character Editor is installed, its separate apparel compatibility check uses the same selected body type and fallback order. Character Editor remains optional.
 - Optionally checks the pawn's actual body type and the unsuffixed base apparel path.
 - Invalidates loaded pawns' render graphics immediately after applying settings, whether or not they wear apparel.
 - Provides a two-column settings layout: body selection and fallback toggles on the left, ordered fallback list on the right.
@@ -34,7 +35,7 @@ This mod patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel
 
 A body-type candidate is accepted only when at least one of its north, east, south, west, or unsuffixed texture assets exists. The base-path fallback uses the vanilla style shader, draw size, and color behavior. If no configured candidate exists, the lookup returns false rather than constructing a missing-texture graphic.
 
-Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics bypass body-type suffix fallback and retain vanilla handling. The mod does not create, convert, resize, or modify apparel textures. It does not modify pawn.story.bodyType, gender, or body structure.
+Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics bypass body-type suffix fallback and retain vanilla handling. The mod also optionally patches Character Editor's `ApparelTool.GetApparelPath` helper so its pre-equip texture check follows the same selected type and fallback order. This integration is discovered through reflection and does not add a hard Character Editor dependency. The mod does not create, convert, resize, or modify apparel textures. It does not modify pawn.story.bodyType, gender, or body structure.
 
 ## Use
 

@@ -81,6 +81,14 @@ $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
 Assert-Check ($renderPatch.Contains("PawnRenderNode_Apparel")) "RimWorld 1.7 apparel render tree is patched"
 Assert-Check ($renderPatch.Contains("TryGetGraphicApparel")) "Render-tree patch uses the canonical apparel graphic resolver"
 
+$characterEditorPatchPath = Join-Path $modRoot "Source/Patches/CharacterEditorApparelPathPatch.cs"
+Assert-Check (Test-Path $characterEditorPatchPath) "Optional Character Editor apparel path patch exists"
+$characterEditorPatch = Get-Content -LiteralPath $characterEditorPatchPath -Raw
+Assert-Check ($characterEditorPatch.Contains("CharacterEditor.ApparelTool")) "Character Editor is located by reflection"
+Assert-Check ($characterEditorPatch.Contains('"GetApparelPath"')) "Character Editor apparel path helper is patched"
+Assert-Check ($characterEditorPatch.Contains("TryResolveBodyType")) "Character Editor uses the shared ordered fallback resolver"
+Assert-Check ($characterEditorPatch.Contains("UseBaseGraphicPathAsFallback")) "Character Editor supports the base apparel path fallback"
+
 $bodyPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeBodyGraphicPatch.cs"
 $bodyPatch = Get-Content -LiteralPath $bodyPatchPath -Raw
 Assert-Check ($bodyPatch.Contains("PawnRenderNode_Body")) "Pawn body render node is patched"

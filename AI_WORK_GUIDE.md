@@ -24,6 +24,7 @@
 - RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용한다.
 - 모드 설정 UI는 세로 구분선으로 좌우 2열로 나눈다. 왼쪽은 현재 바디 체형 선택과 fallback 옵션 및 '의상 즉시 재적용' 버튼, 오른쪽은 대체 체형 목록과 추가·순서 변경·삭제·초기화 UI를 배치한다.
 - ApparelGraphicRecordGetter.TryGetGraphicApparel에서 선택 체형, 사용자 지정 fallback 목록, 전달된 폰 체형, 기본 wornGraphicPath 순서로 의류 텍스처 존재 여부를 확인한다. 각 fallback은 설정으로 켜고 끌 수 있다.
+- Character Editor가 설치되어 있으면 `CharacterEditor.ApparelTool.GetApparelPath(ThingDef, Pawn)`를 선택적으로 리플렉션 패치해 자체 의류 호환성 검사에도 동일한 선택 체형 및 fallback 순서를 적용한다. Character Editor에 대한 정적 DLL 참조나 필수 의존성을 추가하지 않는다.
 - '의상 즉시 재적용' 버튼은 설정을 저장하고 텍스처 존재 캐시를 비운 뒤 로드된 폰 전부에 PawnRenderer.SetAllGraphicsDirty()를 호출한다.
 - 텍스처 확인은 Graphic_Multi와 동일하게 north/east/south/west 방향 텍스처 또는 기본 경로 텍스처 중 하나라도 존재하는지 검사한다. 캐시된 경로 검사 결과를 사용한다.
 - 사용자 지정 fallback 목록은 BodyTypeDef.defName 문자열로 저장한다. 순서 변경, 추가, 삭제는 모드 설정 화면에서 수행한다.
@@ -41,6 +42,7 @@
 - Source/LillyBodyTextureSelectorSettings.cs: 선택 Def 이름과 fallback 옵션 저장
 - Source/ApparelTextureFallbackUtility.cs: 텍스처 존재 확인 및 후보 체형 순서 탐색
 - Source/Patches/ApparelGraphicRecordGetterPatch.cs: 의류 체형 fallback 및 기본 경로 fallback
+- Source/Patches/CharacterEditorApparelPathPatch.cs: Character Editor 선택적 의류 호환성 검사 경로 동기화
 - Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs: RimWorld 1.7 새 의류 렌더 트리 전용 Harmony 패치
 - Source/Patches/PawnRenderNodeBodyGraphicPatch.cs: 실제 바디 그래픽 경로 교체
 - Source/Patches/BodyTattooMaskPatch.cs: 몸 문신 마스크 경로 동기화

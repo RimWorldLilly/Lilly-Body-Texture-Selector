@@ -1,6 +1,11 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.29
+------
+- Synchronize Character Editor's apparel compatibility path with the selected body type and ordered texture fallback settings.
+- Add optional reflection-based integration without adding Character Editor as a required dependency.
+
 0.1.28
 ------
 - Split Mod Options into two vertical columns.
