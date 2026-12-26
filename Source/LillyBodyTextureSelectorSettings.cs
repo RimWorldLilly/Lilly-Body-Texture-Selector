@@ -13,6 +13,7 @@ public sealed class LillyBodyTextureSelectorSettings : ModSettings
     public bool UseSelectedBodyTypeFirst = true;
     public List<string> ApparelBodyTypeFallbackDefNames = new();
     public List<string> ExcludedApparelDefNames = new();
+    public bool UseBaseGraphicPathAsFallback = true;
 
     // Reads the old checkbox setting once and migrates it into the ordered fallback list.
     private bool LegacyUsePawnBodyTypeAsLastFallback = true;
@@ -24,6 +25,7 @@ public sealed class LillyBodyTextureSelectorSettings : ModSettings
         Scribe_Values.Look(ref UseSelectedBodyTypeFirst, "useSelectedBodyTypeFirst", true);
         Scribe_Collections.Look(ref ApparelBodyTypeFallbackDefNames, "apparelBodyTypeFallbackDefNames", LookMode.Value);
         Scribe_Collections.Look(ref ExcludedApparelDefNames, "excludedApparelDefNames", LookMode.Value);
+        Scribe_Values.Look(ref UseBaseGraphicPathAsFallback, "useBaseGraphicPathAsFallback", true);
         Scribe_Values.Look(ref LegacyUsePawnBodyTypeAsLastFallback, "usePawnBodyTypeAsLastFallback", true);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
