@@ -17,11 +17,11 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 
 When RimWorld resolves body-type-specific apparel graphics from an apparel wornGraphicPath, it appends the BodyTypeDef.defName as the variant suffix (for example, MyApparel_Thin or MyApparel_Female).
 
-This mod replaces only the BodyTypeDef argument passed to ApparelGraphicRecordGetter.TryGetGraphicApparel. It does not modify pawn.story.bodyType, gender, body structure, or the pawn's actual body graphic. The selected name is used only for apparel texture lookup.
+This mod patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel.GraphicsFor, and builds its graphic through ApparelGraphicRecordGetter. Only the BodyTypeDef argument passed to that lookup is replaced. The legacy graphic-record lookup path is patched too, covering callers such as outfit stands. It does not modify pawn.story.bodyType, gender, body structure, or the pawn's actual body graphic. The selected name is used only for apparel texture lookup.
 
 For example, when Thin is selected, pawns whose actual body type is Female, Male, or Hulk will use apparel variants ending in _Thin wherever the apparel uses body-type-specific graphics. This mod does not create, convert, or resize apparel textures. Apparel without a matching variant for the selected Def name may be missing or misaligned; apparel authors must provide the corresponding texture variant.
 
-The vanilla Overhead apparel layer (typically hats and headgear) does not use a body-type suffix and is therefore unaffected. Compatibility should be checked with race or graphics mods that fully replace apparel graphic resolution.
+Overhead and EyeCover layers (typically hats and headgear), RenderAsPack apparel, and placeholder graphics do not use a body-type suffix in the vanilla lookup and are therefore unaffected. Compatibility should be checked with race or graphics mods that fully replace apparel graphic resolution.
 
 All BodyTypeDef entries are listed even when a body preview path is not defined. Such entries remain selectable, but their preview area will be empty.
 
