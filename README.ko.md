@@ -16,11 +16,11 @@ RimWorld 1.7에서 모든 설치 모드의 BodyTypeDef를 검색하고, 의류 �
 
 RimWorld는 의류의 wornGraphicPath에 체형별 그래픽 변형을 사용할 때 BodyTypeDef.defName을 접미사로 사용합니다. 예를 들어 MyApparel_Thin 또는 MyApparel_Female처럼 경로가 구성됩니다.
 
-이 모드는 ApparelGraphicRecordGetter.TryGetGraphicApparel에 전달되는 BodyTypeDef 인수만 선택된 Def로 대체합니다. 따라서 폰의 story.bodyType, 성별, 신체 구조 및 실제 바디 그래픽에는 변경을 가하지 않습니다. 같은 선택값이 모든 폰의 체형별 의류 텍스처 조회에 사용됩니다.
+이 모드는 RimWorld 1.7의 실제 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 통해 의류 그래픽을 생성하며, 해당 메서드에 전달되는 BodyTypeDef 인수만 선택된 Def로 대체합니다. 구형 그래픽 레코드 조회 경로도 함께 패치하므로 의류 전시대 등 기존 API 사용자에게도 선택값이 적용됩니다. 따라서 폰의 story.bodyType, 성별, 신체 구조 및 실제 바디 그래픽에는 변경을 가하지 않습니다. 같은 선택값이 모든 폰의 체형별 의류 텍스처 조회에 사용됩니다.
 
 예를 들어 Thin을 선택하면 실제 폰이 Female, Male, Hulk 체형이어도 체형 접미사가 필요한 의류는 Thin 변형을 찾습니다. 이 기능은 의류 텍스처 자체를 생성하거나 자동 변환하지 않습니다. 선택한 Def 이름에 맞는 의류 텍스처가 없다면 해당 의류가 보이지 않거나 잘못 표시될 수 있으므로 의류 모드가 그 체형 변형을 제공하는지 확인해야 합니다.
 
-Overhead 레이어(일반적으로 모자와 헤드기어)는 게임의 기본 로직상 체형 접미사를 붙이지 않으므로 선택값의 영향을 받지 않습니다. 의류 그래픽 조회 경로를 자체적으로 완전히 대체하는 일부 종족·그래픽 모드와는 호환성 확인이 필요합니다.
+Overhead/EyeCover 레이어(일반적으로 모자와 헤드기어), RenderAsPack 의류 및 플레이스홀더 그래픽은 게임의 기본 로직상 체형 접미사를 붙이지 않으므로 선택값의 영향을 받지 않습니다. 의류 그래픽 조회 경로를 자체적으로 완전히 대체하는 일부 종족·그래픽 모드와는 호환성 확인이 필요합니다.
 
 ## 설정
 
