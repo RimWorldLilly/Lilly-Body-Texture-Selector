@@ -25,7 +25,7 @@ Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래�
 • 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
 • 기본값 복원
 
-중요: 폰의 실제 체형, 성별, 신체 구조 및 바디 렌더링은 변경하지 않습니다. 의류 wornGraphicPath에서 체형별 그래픽 변형을 찾을 때 사용할 BodyTypeDef만 대체합니다. 선택한 체형 이름에 해당하는 의류 텍스처가 없는 의류는 올바르게 표시되지 않을 수 있습니다. Overhead 레이어는 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
+중요: 폰의 실제 체형, 성별, 신체 구조 및 바디 렌더링은 변경하지 않습니다. 의류 wornGraphicPath에서 체형별 그래픽 변형을 찾을 때 사용할 BodyTypeDef만 대체합니다. 선택한 체형 이름에 해당하는 의류 텍스처가 없는 의류는 올바르게 표시되지 않을 수 있습니다. Overhead/EyeCover 레이어, RenderAsPack 의류 및 플레이스홀더 그래픽은 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
 
 RimWorld 1.7 전용. Harmony 필요.
 
@@ -38,7 +38,7 @@ Browse BodyTypeDefs supplied by Core and installed mods, then choose the global 
 • Refreshes loaded pawns' apparel graphics immediately after applying
 • Restore native behavior at any time
 
-Important: This mod does not change a pawn's actual body type, gender, body structure, or body rendering. It patches the RimWorld 1.7 apparel render-tree path and the legacy graphic resolver, replacing only the BodyTypeDef used to resolve body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. The Overhead layer follows vanilla behavior and does not use a body-type suffix.
+Important: This mod does not change a pawn's actual body type, gender, body structure, or body rendering. It patches the RimWorld 1.7 apparel render-tree path and the legacy graphic resolver, replacing only the BodyTypeDef used to resolve body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics follow vanilla behavior and do not use a body-type suffix.
 
 For RimWorld 1.7. Requires Harmony.
 
@@ -59,5 +59,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selec
 Source code:
 https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/Source/LillyBodyTextureSelectorMod.cs
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.18</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.19</modVersion>
 </ModMetaData>

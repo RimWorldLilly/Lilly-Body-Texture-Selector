@@ -1,6 +1,11 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.19
+------
+- Add CI validation for repository structure and metadata.
+- Complete RimWorld 1.7 apparel render-tree compatibility and documentation.
+
 0.1.18
 ------
 - Complete the initial implementation and repository build setup.

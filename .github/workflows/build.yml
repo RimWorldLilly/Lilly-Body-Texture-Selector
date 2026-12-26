@@ -37,6 +37,10 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Validate mod structure and metadata
+        shell: pwsh
+        run: ./Scripts/Validate-Mod.ps1
+
       - name: Build mod
         shell: pwsh
         run: |

@@ -22,7 +22,7 @@
 - RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용하도록 하고, ApparelGraphicRecordGetter.TryGetGraphicApparel의 bodyType 인수만 선택값으로 대체한다.
 - 기존 ApparelGraphicRecordGetter 호출자(예: 의류 전시대)도 동일한 전역 선택값을 사용한다.
 - Pawn_StoryTracker.bodyType, Pawn.story.bodyType, PawnKind, RaceProperties, BodyDef와 바디 렌더 노드는 수정하지 않는다.
-- 적용하면 로드된 폰들에 PawnGraphicSet.ResolveApparelGraphics()를 호출해 의류 그래픽을 갱신한다.
+- 적용하면 로드된 폰들에 PawnRenderer.SetAllGraphicsDirty()를 호출해 렌더 트리, 초상화, 텍스처 아틀라스 캐시를 무효화하고 의류 그래픽을 다시 계산하게 한다.
 - 선택값을 비우면 각 폰의 실제 체형을 사용한다.
 - Overhead 레이어는 기본 게임과 동일하게 체형 접미사를 사용하지 않는다.
 - 의류 Def의 wornGraphicPath 또는 실제 의류 PNG를 생성하거나 수정하지 않는다.

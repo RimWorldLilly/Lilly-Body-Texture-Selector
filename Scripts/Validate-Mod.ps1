@@ -19,10 +19,15 @@ Assert-Check (Test-Path $aboutPath) "About/About.xml exists"
 Assert-Check (Test-Path $projectPath) "Source project exists"
 Assert-Check (Test-Path $buildPath) "Build.bat exists"
 Assert-Check (Test-Path $iconPath) "Textures/Lilly_64.png exists"
+Assert-Check (Test-Path (Join-Path $modRoot "LICENSE")) "LICENSE exists"
+Assert-Check (Test-Path (Join-Path $modRoot "README.ko.md")) "Korean documentation exists"
+Assert-Check (Test-Path (Join-Path $modRoot "README.en.md")) "English documentation exists"
 
 [xml]$about = Get-Content -LiteralPath $aboutPath -Raw
 Assert-Check ($about.ModMetaData.packageId -eq "Lilly.BodyTextureSelector") "PackageId matches"
 Assert-Check ($about.ModMetaData.supportedVersions.li -contains "1.7") "RimWorld 1.7 is declared"
+Assert-Check ($about.ModMetaData.modIconPath -eq "Lilly_64") "Mod icon path is correct"
+Assert-Check ($about.ModMetaData.modDependencies.li.packageId -contains "brrainz.harmony") "Harmony dependency is declared"
 $description = [string]$about.ModMetaData.description
 $descriptionBytes = [System.Text.Encoding]::UTF8.GetByteCount($description)
 Assert-Check ($descriptionBytes -le 8000) "About description is within 8000 UTF-8 bytes"
@@ -32,6 +37,16 @@ Assert-Check ($project.Contains("Assembly-CSharp.dll")) "Assembly-CSharp referen
 Assert-Check ($project.Contains("UnityStubs.dll")) "UnityStubs reference is present"
 Assert-Check ($project.Contains("0Harmony.dll")) "Harmony reference is present"
 Assert-Check (-not ($project -match "[A-Za-z]:\\")) "No hard-coded drive path"
+$buildScript = Get-Content -LiteralPath $buildPath -Raw
+Assert-Check ($buildScript.Contains("%~dp0")) "Build script anchors paths to the mod root"
+
+foreach ($languagePath in @(
+    (Join-Path $modRoot "Languages/Korean/Keyed/LillyBodyTextureSelector.xml"),
+    (Join-Path $modRoot "Languages/English/Keyed/LillyBodyTextureSelector.xml")
+)) {
+    [xml]$language = Get-Content -LiteralPath $languagePath -Raw
+    Assert-Check ($language.LanguageData -ne $null) "Localization XML parses: $languagePath"
+}
 
 $patchPath = Join-Path $modRoot "Source/Patches/ApparelGraphicRecordGetterPatch.cs"
 $patch = Get-Content -LiteralPath $patchPath -Raw
