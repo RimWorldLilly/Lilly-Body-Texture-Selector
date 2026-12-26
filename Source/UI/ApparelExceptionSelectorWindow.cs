@@ -23,6 +23,12 @@ public sealed class ApparelExceptionSelectorWindow : Window
     private string apparelSearch = string.Empty;
     private Vector2 modScrollPosition;
     private Vector2 apparelScrollPosition;
+    private List<ThingDef> filteredApparelCache = new();
+    private string cachedSelectedModPackageId = string.Empty;
+    private string cachedModSearch = string.Empty;
+    private string cachedApparelSearch = string.Empty;
+    private int cachedExceptionCount;
+    private bool hasFilteredApparelCache;
 
     public override Vector2 InitialSize => new(1160f, 790f);
 
@@ -156,19 +162,9 @@ public sealed class ApparelExceptionSelectorWindow : Window
             controlsHeight);
         apparelSearch = Widgets.TextField(searchRect, apparelSearch);
 
-        List<ThingDef> filtered = apparelDefs.Where(def =>
-            (string.IsNullOrEmpty(selectedModPackageId)
-                || string.Equals(
-                    GetModPackageId(def),
-                    selectedModPackageId,
-                    StringComparison.OrdinalIgnoreCase))
-            && (string.IsNullOrEmpty(apparelSearch)
-                || Contains(def.defName, apparelSearch)
-                || Contains(def.LabelCap.ToString(), apparelSearch)
-                || Contains(GetModName(def), apparelSearch)))
-            .ToList();
-
-        int activeCount = filtered.Count(ApparelTextureFallbackUtility.IsApparelExcluded);
+        EnsureFilteredApparelCache();
+        List<ThingDef> filtered = filteredApparelCache;
+        int activeCount = cachedExceptionCount;
         Rect countRect = new(inner.x, inner.y + controlsHeight + 3f, inner.width, 22f);
         Widgets.Label(
             countRect,
@@ -188,18 +184,62 @@ public sealed class ApparelExceptionSelectorWindow : Window
         Rect viewRect = new(0f, 0f, listRect.width - 16f, viewHeight);
 
         Widgets.BeginScrollView(listRect, ref apparelScrollPosition, viewRect);
-        for (int index = 0; index < filtered.Count; index++)
+
+        // Only draw tiles in the visible scroll rows. Def lists can contain
+        // hundreds or thousands of apparel entries across large mod lists.
+        int firstVisibleRow = Mathf.Max(
+            0,
+            Mathf.FloorToInt(apparelScrollPosition.y / (TileHeight + TileGap)));
+        int lastVisibleRow = Mathf.Min(
+            rows - 1,
+            Mathf.CeilToInt((apparelScrollPosition.y + listRect.height) / (TileHeight + TileGap)));
+
+        for (int row = firstVisibleRow; row <= lastVisibleRow; row++)
         {
-            int column = index % columns;
-            int row = index / columns;
-            Rect tileRect = new(
-                column * (TileWidth + TileGap),
-                row * (TileHeight + TileGap),
-                TileWidth,
-                TileHeight);
-            DrawApparelTile(tileRect, filtered[index]);
+            for (int column = 0; column < columns; column++)
+            {
+                int index = row * columns + column;
+                if (index >= filtered.Count)
+                    break;
+
+                Rect tileRect = new(
+                    column * (TileWidth + TileGap),
+                    row * (TileHeight + TileGap),
+                    TileWidth,
+                    TileHeight);
+                DrawApparelTile(tileRect, filtered[index]);
+            }
         }
+
         Widgets.EndScrollView();
+    }
+
+    private void EnsureFilteredApparelCache()
+    {
+        if (hasFilteredApparelCache
+            && string.Equals(cachedSelectedModPackageId, selectedModPackageId, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(cachedModSearch, modSearch, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(cachedApparelSearch, apparelSearch, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        filteredApparelCache = apparelDefs.Where(def =>
+            (string.IsNullOrEmpty(selectedModPackageId)
+                || string.Equals(
+                    GetModPackageId(def),
+                    selectedModPackageId,
+                    StringComparison.OrdinalIgnoreCase))
+            && (string.IsNullOrEmpty(apparelSearch)
+                || Contains(def.defName, apparelSearch)
+                || Contains(def.LabelCap.ToString(), apparelSearch)
+                || Contains(GetModName(def), apparelSearch)))
+            .ToList();
+
+        cachedExceptionCount = filteredApparelCache.Count(ApparelTextureFallbackUtility.IsApparelExcluded);
+        cachedSelectedModPackageId = selectedModPackageId;
+        cachedModSearch = modSearch;
+        cachedApparelSearch = apparelSearch;
+        hasFilteredApparelCache = true;
+        apparelScrollPosition = Vector2.zero;
     }
 
     private void DrawApparelTile(Rect rect, ThingDef apparelDef)
@@ -251,7 +291,10 @@ public sealed class ApparelExceptionSelectorWindow : Window
                 "LillyBodyTextureSelector_ApparelExceptionToggleTooltip".Translate()));
 
         if (Widgets.ButtonInvisible(rect))
+        {
             mod.SetApparelExceptionActive(apparelDef.defName, !active);
+            cachedExceptionCount += active ? -1 : 1;
+        }
     }
 
     private static bool Contains(string source, string value)

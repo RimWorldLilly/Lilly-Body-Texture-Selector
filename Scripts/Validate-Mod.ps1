@@ -89,6 +89,8 @@ Assert-Check ($exceptionWindow.Contains("Widgets.ThingIcon")) "Exception selecto
 Assert-Check ($exceptionWindow.Contains("Widgets.ButtonInvisible")) "Clicking an apparel tile toggles its exception"
 Assert-Check ($exceptionWindow.Contains("Widgets.TextField")) "Exception selector supports apparel search"
 Assert-Check ($exceptionWindow.Contains("GroupBy(GetModPackageId)")) "Exception selector groups apparel by source mod"
+Assert-Check ($exceptionWindow.Contains("firstVisibleRow")) "Exception selector only renders visible apparel grid rows"
+Assert-Check ($exceptionWindow.Contains("EnsureFilteredApparelCache")) "Exception selector caches filtered apparel lists"
 
 $renderPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs"
 $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
