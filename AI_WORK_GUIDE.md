@@ -24,6 +24,7 @@
 - RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용한다.
 - 모드 설정 UI는 세로 구분선으로 좌우 2열로 나눈다. 왼쪽에는 현재 바디 체형 선택, fallback 옵션, '의상 즉시 재적용', '예외 의류 설정...' 버튼을 배치한다. 오른쪽에는 대체 체형 목록과 추가·순서 변경·삭제·초기화 UI를 배치한다. 예외 의류 자체의 목록은 메인 화면에 표시하지 않는다.
 - 예외 의류 선택 창은 모드 목록과 검색 가능한 의류 아이콘 바둑판으로 구성한다. 타일 클릭은 해당 Def의 예외 상태를 즉시 토글하고 WriteSettings 및 로드된 폰 그래픽 갱신을 수행한다.
+- 예외 의류 바둑판은 검색 결과 캐시를 사용하고 스크롤 뷰포트에 보이는 행만 그린다. 필터가 바뀌면 스크롤을 맨 위로 초기화한다.
 - 예외 의류 Def는 ApparelGraphicRecordGetter와 선택적 Character Editor path patch에서 이 모드의 체형 fallback을 건너뛰고, 원래 폰 체형을 전달한 vanilla 조회로 처리한다.
 - ApparelGraphicRecordGetter.TryGetGraphicApparel에서 선택 체형, 사용자 지정 fallback 목록(여기에 각 폰의 실제 체형을 동적으로 사용하는 특수 항목 포함), 기본 wornGraphicPath 순서로 의류 텍스처 존재 여부를 확인한다.
 - 기존 UsePawnBodyTypeAsLastFallback 설정값은 첫 로드 시 대체 목록의 Original Pawn Body Type 특수 항목으로 마이그레이션한다. 이 특수 항목은 일반 체형 Def처럼 순서 변경 및 제거가 가능하다.

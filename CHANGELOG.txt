@@ -1,9 +1,17 @@
-v0.1.32
+v0.1.39
 
 ----------------------------------------
 
 Lilly Body Texture Selector - Changelog
 ========================================
+
+0.1.39
+------
+- Update the cumulative patch version to match the repository commit count.
+- Cache filtered apparel results in the exception selector and reset the grid scroll position when filters change.
+- Render only visible apparel grid rows to reduce drawing work with large apparel lists.
+- Restore and persist the unsuffixed base apparel fallback setting after adding exception storage.
+- Preserve existing pawn-body fallback settings by migrating the old checkbox value into the movable original-body entry.
 
 0.1.34
 ------

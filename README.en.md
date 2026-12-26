@@ -15,7 +15,8 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Checks that a candidate texture asset exists before using it.
 - When Character Editor is installed, its separate apparel compatibility check uses the same selected body type and fallback order. Character Editor remains optional.
 - A dedicated apparel exception window shows a mod-filtered grid of apparel icons. Clicking a tile immediately toggles and saves its fallback exception.
-- Optionally checks the pawn's actual body type and the unsuffixed base apparel path.
+- Filtered results are cached and only visible grid rows are drawn to reduce UI work with large apparel lists.
+- Provides the pawn's original body type as a movable special entry in the ordered fallback list, and optionally checks the unsuffixed base apparel path.
 - Invalidates loaded pawns' render graphics immediately after applying settings, whether or not they wear apparel.
 - Provides a two-column settings layout: body selection and fallback toggles on the left, ordered fallback list on the right.
 - Adds a Reapply apparel now button to invalidate loaded pawn render graphics and rebuild apparel graphics immediately.
@@ -50,7 +51,7 @@ The mod does not create, convert, resize, or modify apparel textures. It does no
 6. Open Apparel exceptions... in the left column. Click an apparel icon tile in the mod-filtered grid to toggle the exception; the change is saved immediately.
 7. Use Reapply apparel now in the left column to rebuild loaded pawns' apparel graphics.
 
-The fallback defaults search the selected body type first, then any configured list, then the pawn's actual body type, and finally the unsuffixed base path. Restoring fallback defaults does not clear the selected body texture reference. Use default in the body selector itself to clear that global selection.
+The fallback defaults search the selected body type first, then the ordered fallback list, which includes the original pawn body type as a movable special entry by default, and finally the unsuffixed base path. Restoring fallback defaults does not clear the selected body texture reference. Use default in the body selector itself to clear that global selection.
 
 All BodyTypeDef entries are listed even when a body preview path is not defined. Such entries remain selectable, but their preview area will be empty.
 
