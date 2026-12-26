@@ -50,8 +50,29 @@ foreach ($languagePath in @(
 
 $patchPath = Join-Path $modRoot "Source/Patches/ApparelGraphicRecordGetterPatch.cs"
 $patch = Get-Content -LiteralPath $patchPath -Raw
-Assert-Check ($patch.Contains("ref BodyTypeDef bodyType")) "Patch replaces only apparel lookup argument"
+Assert-Check ($patch.Contains("ref BodyTypeDef bodyType")) "Patch can select an apparel lookup body type"
+Assert-Check ($patch.Contains("TryResolveBodyType")) "Apparel resolver uses ordered fallback selection"
+Assert-Check ($patch.Contains("UseBaseGraphicPathAsFallback")) "Apparel resolver supports the base texture path fallback"
 Assert-Check (-not ($patch -match "pawn\.story\.bodyType\s*=")) "Patch does not assign pawn body type"
+
+$utilityPath = Join-Path $modRoot "Source/ApparelTextureFallbackUtility.cs"
+$utility = Get-Content -LiteralPath $utilityPath -Raw
+Assert-Check ($utility.Contains("ContentFinder<Texture2D>.Get")) "Fallback checks actual texture assets"
+Assert-Check ($utility.Contains("UsePawnBodyTypeAsLastFallback")) "Fallback can check the pawn's actual body type"
+Assert-Check ($utility.Contains('apparel.WornGraphicPath + "_" + candidate.defName')) "Fallback constructs body-specific apparel paths"
+Assert-Check ($utility.Contains("TextureAvailabilityCache")) "Texture availability checks are cached"
+
+$settingsPath = Join-Path $modRoot "Source/LillyBodyTextureSelectorSettings.cs"
+$settings = Get-Content -LiteralPath $settingsPath -Raw
+Assert-Check ($settings.Contains("Scribe_Collections.Look")) "Ordered fallback list is saved"
+Assert-Check ($settings.Contains("useBaseGraphicPathAsFallback")) "Base path fallback setting is persisted"
+
+$modPath = Join-Path $modRoot "Source/LillyBodyTextureSelectorMod.cs"
+$mod = Get-Content -LiteralPath $modPath -Raw
+Assert-Check ($mod.Contains("OpenFallbackBodyTypeMenu")) "Fallback list can add BodyTypeDefs"
+Assert-Check ($mod.Contains("TooltipHandler.TipRegion")) "Fallback controls have tooltips"
+Assert-Check ($mod.Contains("ResetFallbackSettings")) "Fallback list can restore defaults"
+Assert-Check ($mod.Contains("RefreshLoadedApparelGraphics")) "Settings changes refresh loaded pawn graphics"
 
 $renderPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs"
 $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
@@ -63,7 +84,7 @@ $bodyPatch = Get-Content -LiteralPath $bodyPatchPath -Raw
 Assert-Check ($bodyPatch.Contains("PawnRenderNode_Body")) "Pawn body render node is patched"
 Assert-Check ($bodyPatch.Contains("bodyNakedGraphicPath")) "Selected naked body texture path is applied"
 Assert-Check ($bodyPatch.Contains("bodyDessicatedGraphicPath")) "Selected dessicated body texture path is applied"
-Assert-Check (-not ($bodyPatch -match "pawn\\.story\\.bodyType\\s*=")) "Body patch does not modify pawn body type"
+Assert-Check (-not ($bodyPatch -match "pawn\.story\.bodyType\s*=")) "Body patch does not modify pawn body type"
 $tattooPatchPath = Join-Path $modRoot "Source/Patches/BodyTattooMaskPatch.cs"
 Assert-Check (Test-Path $tattooPatchPath) "Body tattoo mask patch exists"
 

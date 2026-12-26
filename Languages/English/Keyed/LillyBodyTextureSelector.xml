@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LillyBodyTextureSelector_SettingsDescription>Choose which installed body type is used as the apparel texture reference. This does not change pawn body types.</LillyBodyTextureSelector_SettingsDescription>
-  <LillyBodyTextureSelector_CurrentSelection>Current apparel texture reference: {0}</LillyBodyTextureSelector_CurrentSelection>
+  <LillyBodyTextureSelector_SettingsDescription>If apparel has no texture for the selected body type, the mod searches other body-type variants in the configured order. Pawn body types and body structure are not changed.</LillyBodyTextureSelector_SettingsDescription>
+  <LillyBodyTextureSelector_CurrentSelection>Current body texture reference: {0}</LillyBodyTextureSelector_CurrentSelection>
   <LillyBodyTextureSelector_OpenSelector>Choose body texture reference</LillyBodyTextureSelector_OpenSelector>
   <LillyBodyTextureSelector_DefaultSelection>Use each pawn's actual body type</LillyBodyTextureSelector_DefaultSelection>
   <LillyBodyTextureSelector_MissingSelection>Missing BodyTypeDef: {0}</LillyBodyTextureSelector_MissingSelection>
@@ -18,4 +18,15 @@
   <LillyBodyTextureSelector_Reset>Use default</LillyBodyTextureSelector_Reset>
   <LillyBodyTextureSelector_Cancel>Cancel</LillyBodyTextureSelector_Cancel>
   <LillyBodyTextureSelector_Apply>Apply</LillyBodyTextureSelector_Apply>
+  <LillyBodyTextureSelector_UseSelectedBodyTypeFirst>Search the selected body type first</LillyBodyTextureSelector_UseSelectedBodyTypeFirst>
+  <LillyBodyTextureSelector_FallbackOrder>Apparel body-type fallback order</LillyBodyTextureSelector_FallbackOrder>
+  <LillyBodyTextureSelector_AddFallbackBodyType>Add body type</LillyBodyTextureSelector_AddFallbackBodyType>
+  <LillyBodyTextureSelector_FallbackOrderEmpty>No fallback body types are registered. Add body types to define the search order.</LillyBodyTextureSelector_FallbackOrderEmpty>
+  <LillyBodyTextureSelector_MoveFallbackUp>Move this body type one position earlier in the search order.</LillyBodyTextureSelector_MoveFallbackUp>
+  <LillyBodyTextureSelector_MoveFallbackDown>Move this body type one position later in the search order.</LillyBodyTextureSelector_MoveFallbackDown>
+  <LillyBodyTextureSelector_RemoveFallback>Remove this body type from the fallback list.</LillyBodyTextureSelector_RemoveFallback>
+  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>Search the pawn's actual body type as the last candidate</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>
+  <LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>Use the base apparel texture path when no body-type variant exists</LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>
+  <LillyBodyTextureSelector_ResetFallbackSettings>Restore fallback defaults</LillyBodyTextureSelector_ResetFallbackSettings>
+  <LillyBodyTextureSelector_MissingFallbackBodyType>Missing body type: {0}</LillyBodyTextureSelector_MissingFallbackBodyType>
 </LanguageData>

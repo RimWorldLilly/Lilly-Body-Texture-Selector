@@ -23,23 +23,32 @@ Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래�
 • 정면 기본 표시, 측면·후면 회전 미리보기
 • 선택한 BodyTypeDef의 실제 바디 텍스처와 몸 문신 마스크에 적용
 • 의류 그래픽 조회에도 같은 체형 기준 적용
+• 선택 체형 의류 텍스처가 없을 때 사용할 대체 체형과 검색 순서 설정
+• 체형별 텍스처가 없는 경우 폰의 실제 체형과 기본 의류 텍스처 경로를 선택적으로 사용
 • 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
 • 기본값 복원
 
-중요: 폰의 실제 체형, 성별, 신체 구조 및 바디 렌더링은 변경하지 않습니다. 의류 wornGraphicPath에서 체형별 그래픽 변형을 찾을 때 사용할 BodyTypeDef만 대체합니다. 선택한 체형 이름에 해당하는 의류 텍스처가 없는 의류는 올바르게 표시되지 않을 수 있습니다. Overhead/EyeCover 레이어, RenderAsPack 의류 및 플레이스홀더 그래픽은 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
+의류 체형 대체 검색은 선택한 체형을 먼저 확인하고, 사용자가 등록한 대체 체형 목록을 위에서 아래 순서로 검색합니다. 이후 옵션에 따라 폰의 실제 체형, 체형 접미사가 없는 기본 의류 경로를 확인합니다. 각 단계는 해당 텍스처 파일이 실제로 존재하는 경우에만 선택됩니다.
+
+중요: 폰의 실제 체형, 성별, 신체 구조는 변경하지 않습니다. 선택한 체형은 실제 바디 렌더 텍스처와 의류 체형별 텍스처 조회에 사용됩니다. Overhead/EyeCover 레이어, RenderAsPack 의류 및 플레이스홀더 그래픽은 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
 
 RimWorld 1.7 전용. Harmony 필요.
 
 [English]
-Browse BodyTypeDefs supplied by Core and installed mods, then choose the global body-type reference used to resolve apparel texture variants.
+Browse BodyTypeDefs supplied by Core and installed mods, then choose the global body texture reference used for the body renderer and apparel variant lookup.
 
 • Body types grouped by their source mod
 • Front, side, and back body texture previews
-• Applies the selected BodyTypeDef name only to body-type-specific apparel graphic lookup
-• Refreshes loaded pawns' apparel graphics immediately after applying
-• Restore native behavior at any time
+• Applies the selected BodyTypeDef paths to the rendered body and body-tattoo mask
+• Uses the selected body type when resolving apparel texture variants
+• Configure an ordered fallback list for apparel that has no texture for the selected body type
+• Optionally try the pawn's actual body type and then the unsuffixed base apparel texture path
+• Refreshes loaded pawns' render graphics immediately after applying settings
+• Restore fallback defaults
 
-Important: This mod does not change a pawn's actual BodyTypeDef, gender, or body structure. It changes the body texture used by the body render node and uses the same selected BodyTypeDef when resolving body-type-specific apparel wornGraphicPath variants. Apparel without a matching texture for the selected body type may not render correctly. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics follow vanilla behavior and do not use a body-type suffix.
+Apparel resolution checks the selected body type first, then the user-ordered fallback list. Depending on the options, it next checks the pawn's actual body type and the unsuffixed base apparel path. A candidate is used only when its texture asset exists.
+
+Important: This mod does not change a pawn's actual BodyTypeDef, gender, or body structure. The selected type changes the rendered body texture and the body-type-specific apparel lookup. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics retain vanilla behavior and do not use a body-type suffix.
 
 For RimWorld 1.7. Requires Harmony.
 
@@ -48,7 +57,7 @@ Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
 
-[Copyright & License]
+[Copyright and License]
 Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
@@ -60,5 +69,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selec
 Source code:
 https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/Source/LillyBodyTextureSelectorMod.cs
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.22</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.24</modVersion>
 </ModMetaData>

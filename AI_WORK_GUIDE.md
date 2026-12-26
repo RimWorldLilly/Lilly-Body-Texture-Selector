@@ -21,19 +21,24 @@
 - 설정은 Def 참조가 아닌 BodyTypeDef.defName 문자열로 저장한다.
 - PawnRenderNode_Body.GraphicFor에서 선택한 BodyTypeDef의 bodyNakedGraphicPath/bodyDessicatedGraphicPath를 실제 바디 그래픽에 적용한다. 폰의 story.bodyType은 수정하지 않는다.
 - TattooDef의 몸 문신 마스크도 선택한 바디 경로를 사용한다.
-- RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용하도록 하고, ApparelGraphicRecordGetter.TryGetGraphicApparel의 bodyType 인수만 선택값으로 대체한다.
-- 기존 ApparelGraphicRecordGetter 호출자(예: 의류 전시대)도 동일한 전역 선택값을 사용한다.
+- RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용한다.
+- ApparelGraphicRecordGetter.TryGetGraphicApparel에서 선택 체형, 사용자 지정 fallback 목록, 전달된 폰 체형, 기본 wornGraphicPath 순서로 의류 텍스처 존재 여부를 확인한다. 각 fallback은 설정으로 켜고 끌 수 있다.
+- 텍스처 확인은 Graphic_Multi와 동일하게 north/east/south/west 방향 텍스처 또는 기본 경로 텍스처 중 하나라도 존재하는지 검사한다. 캐시된 경로 검사 결과를 사용한다.
+- 사용자 지정 fallback 목록은 BodyTypeDef.defName 문자열로 저장한다. 순서 변경, 추가, 삭제는 모드 설정 화면에서 수행한다.
+- 기본 경로 fallback 그래픽은 vanilla 스타일 셰이더, 의류 drawSize와 DrawColor를 유지한다.
+- Overhead/EyeCover 레이어, RenderAsPack, placeholder 경로는 suffix fallback을 건너뛰고 vanilla 동작을 유지한다.
+- 후보 텍스처가 하나도 없으면 잘못된 BadMat graphic을 만들지 않고 resolver의 false 결과로 반환한다.
 - Pawn_StoryTracker.bodyType, Pawn.story.bodyType, PawnKind, RaceProperties, BodyDef와 바디 렌더 노드는 수정하지 않는다.
-- 적용하면 의류 착용 여부와 관계없이 로드된 폰들에 PawnRenderer.SetAllGraphicsDirty()를 호출해 렌더 트리, 초상화, 텍스처 아틀라스 캐시를 무효화하고 바디·의류 그래픽을 다시 계산하게 한다.
-- 선택값을 비우면 각 폰의 실제 체형을 사용한다.
-- Overhead 레이어는 기본 게임과 동일하게 체형 접미사를 사용하지 않는다.
+- 적용하면 의류 착용 여부와 관계없이 로드된 폰들에 PawnRenderer.SetAllGraphicsDirty()를 호출한다.
+- 선택값을 비우면 fallback 설정을 유지한 상태에서 각 폰의 실제 체형 후보를 사용한다.
 - 의류 Def의 wornGraphicPath 또는 실제 의류 PNG를 생성하거나 수정하지 않는다.
 
 ## 파일 구조
 
-- Source/LillyBodyTextureSelectorMod.cs: 모드 진입점, 옵션, 적용 및 캐시 갱신
-- Source/LillyBodyTextureSelectorSettings.cs: 선택 Def 이름 저장
-- Source/Patches/ApparelGraphicRecordGetterPatch.cs: 구형 의류 그래픽 레코드 조회용 Harmony 패치
+- Source/LillyBodyTextureSelectorMod.cs: 모드 진입점, 설정 UI, 적용 및 캐시 갱신
+- Source/LillyBodyTextureSelectorSettings.cs: 선택 Def 이름과 fallback 옵션 저장
+- Source/ApparelTextureFallbackUtility.cs: 텍스처 존재 확인 및 후보 체형 순서 탐색
+- Source/Patches/ApparelGraphicRecordGetterPatch.cs: 의류 체형 fallback 및 기본 경로 fallback
 - Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs: RimWorld 1.7 새 의류 렌더 트리 전용 Harmony 패치
 - Source/Patches/PawnRenderNodeBodyGraphicPatch.cs: 실제 바디 그래픽 경로 교체
 - Source/Patches/BodyTattooMaskPatch.cs: 몸 문신 마스크 경로 동기화

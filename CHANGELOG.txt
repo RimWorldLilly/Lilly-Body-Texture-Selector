@@ -1,6 +1,14 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.24
+------
+- Add a configurable, ordered apparel body-type texture fallback list.
+- Check for actual directional or unsuffixed texture assets before selecting a body-type candidate.
+- Add optional pawn-body-type and unsuffixed base-path fallback stages.
+- Preserve vanilla handling for Overhead/EyeCover, RenderAsPack, and placeholder apparel graphics.
+- Persist fallback settings and expose add, move, remove, and reset controls in Mod Options.
+
 0.1.22
 ------
 - Fix body texture selection by patching PawnRenderNode_Body.GraphicFor.

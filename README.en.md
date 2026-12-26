@@ -1,6 +1,6 @@
 # Lilly Body Texture Selector
 
-A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the player choose the global body-type reference used when resolving apparel texture variants.
+A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the player choose the global body texture reference used by body and apparel rendering.
 
 ## Features
 
@@ -9,10 +9,13 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Displays a tile grid of body previews.
 - Starts with the front view and rotates previews through side and back views.
 - Searches by mod name, body label, or Def name.
-- Replaces the actual body texture and body-tattoo mask with the selected BodyTypeDef paths.
+- Replaces the rendered body texture and body-tattoo mask with the selected BodyTypeDef paths.
 - Uses the same selected body type as the global apparel texture reference.
-- Invalidates loaded pawns' render graphics immediately after applying a selection, whether or not they wear apparel.
-- Restores native per-pawn behavior when the default option is selected.
+- Configure an ordered apparel fallback list when an apparel item lacks the selected body-type variant.
+- Checks that a candidate texture asset exists before using it.
+- Optionally checks the pawn's actual body type and the unsuffixed base apparel path.
+- Invalidates loaded pawns' render graphics immediately after applying settings, whether or not they wear apparel.
+- Restores native per-pawn behavior when the body type selection is cleared.
 
 ## Scope and implementation
 
@@ -20,23 +23,28 @@ When RimWorld resolves body-type-specific apparel graphics from an apparel wornG
 
 The actual body texture is replaced at PawnRenderNode_Body.GraphicFor using the selected BodyTypeDef.bodyNakedGraphicPath, and its bodyDessicatedGraphicPath when available. Body-tattoo masks use the same selected body texture path.
 
-This mod also patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel.GraphicsFor, and builds its graphic through ApparelGraphicRecordGetter. Only the BodyTypeDef argument passed to that lookup is replaced. The legacy graphic-record lookup path is patched too, covering callers such as outfit stands. It does not modify pawn.story.bodyType, gender, or body structure. The pawn's displayed body texture itself is intentionally changed. The selected name is used only for apparel texture lookup.
+This mod patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel.GraphicsFor, and the legacy ApparelGraphicRecordGetter lookup. The resolver checks texture assets in this order:
 
-For example, when Thin is selected, pawns whose actual body type is Female, Male, or Hulk will use apparel variants ending in _Thin wherever the apparel uses body-type-specific graphics. This mod does not create, convert, or resize apparel textures. Apparel without a matching variant for the selected Def name may be missing or misaligned; apparel authors must provide the corresponding texture variant.
+1. Selected body type, when its priority option is enabled.
+2. The user-ordered fallback BodyTypeDef list.
+3. The pawn's actual body type, when enabled.
+4. The unsuffixed base wornGraphicPath, when enabled.
 
-Overhead and EyeCover layers (typically hats and headgear), RenderAsPack apparel, and placeholder graphics do not use a body-type suffix in the vanilla lookup and are therefore unaffected. Compatibility should be checked with race or graphics mods that fully replace apparel graphic resolution.
+A body-type candidate is accepted only when at least one of its north, east, south, west, or unsuffixed texture assets exists. The base-path fallback uses the vanilla style shader, draw size, and color behavior. If no configured candidate exists, the lookup returns false rather than constructing a missing-texture graphic.
 
-All BodyTypeDef entries are listed even when a body preview path is not defined. Such entries remain selectable, but their preview area will be empty.
+Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics bypass body-type suffix fallback and retain vanilla handling. The mod does not create, convert, resize, or modify apparel textures. It does not modify pawn.story.bodyType, gender, or body structure.
 
 ## Use
 
-1. Open this mod's settings and choose Choose body texture reference.
+1. Open this mod's settings and choose the body texture reference.
 2. Select the source mod in the left pane.
-3. Select a body type from the tile grid.
-4. Rotate the preview to inspect front, side, and back textures.
-5. Press Apply.
+3. Select a body type from the tile grid and press Apply.
+4. In the same mod settings page, add body types to the apparel fallback list.
+5. Use the up and down controls to change their priority. Remove entries that are not needed.
 
-Use default clears the global selection and restores each pawn's actual body type. Cancel discards the pending selection.
+The fallback defaults search the selected body type first, then any configured list, then the pawn's actual body type, and finally the unsuffixed base path. Restoring fallback defaults does not clear the selected body texture reference. Use default in the body selector itself to clear that global selection.
+
+All BodyTypeDef entries are listed even when a body preview path is not defined. Such entries remain selectable, but their preview area will be empty.
 
 ## Build
 
