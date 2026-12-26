@@ -1,7 +1,7 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
-0.1.20
+0.1.22
 ------
 - Fix body texture selection by patching PawnRenderNode_Body.GraphicFor.
 - Apply the selected body path to body tattoos and dessicated bodies when available.
