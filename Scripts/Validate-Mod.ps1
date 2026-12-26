@@ -59,7 +59,7 @@ $utilityPath = Join-Path $modRoot "Source/ApparelTextureFallbackUtility.cs"
 $utility = Get-Content -LiteralPath $utilityPath -Raw
 Assert-Check ($utility.Contains("ContentFinder<Texture2D>.Get")) "Fallback checks actual texture assets"
 Assert-Check ($utility.Contains("UsePawnBodyTypeAsLastFallback")) "Fallback can check the pawn's actual body type"
-Assert-Check ($utility.Contains('apparel.WornGraphicPath + "_" + candidate.defName')) "Fallback constructs body-specific apparel paths"
+Assert-Check ($utility.Contains('wornGraphicPath + "_" + candidate.defName')) "Fallback constructs body-specific apparel paths from the shared path resolver"
 Assert-Check ($utility.Contains("TextureAvailabilityCache")) "Texture availability checks are cached"
 
 $settingsPath = Join-Path $modRoot "Source/LillyBodyTextureSelectorSettings.cs"

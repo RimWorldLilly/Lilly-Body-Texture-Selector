@@ -1,6 +1,10 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.30
+------
+- Update check-only validation for the shared path-based apparel fallback resolver.
+
 0.1.29
 ------
 - Synchronize Character Editor's apparel compatibility path with the selected body type and ordered texture fallback settings.
