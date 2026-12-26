@@ -19,7 +19,8 @@
 - bodyNakedGraphicPath가 없어도 Def를 목록에 표시한다. 미리보기 경로가 없으면 미리보기만 비운다.
 - UI 기본 방향은 정면이며 회전은 정면 → 측면 → 후면 순서로 미리보기만 바꾼다.
 - 설정은 Def 참조가 아닌 BodyTypeDef.defName 문자열로 저장한다.
-- Harmony 패치는 ApparelGraphicRecordGetter.TryGetGraphicApparel의 bodyType 인수만 대체한다.
+- RimWorld 1.7 착용 의류 렌더 경로인 PawnRenderNode_Apparel.GraphicsFor를 패치해 ApparelGraphicRecordGetter를 사용하도록 하고, ApparelGraphicRecordGetter.TryGetGraphicApparel의 bodyType 인수만 선택값으로 대체한다.
+- 기존 ApparelGraphicRecordGetter 호출자(예: 의류 전시대)도 동일한 전역 선택값을 사용한다.
 - Pawn_StoryTracker.bodyType, Pawn.story.bodyType, PawnKind, RaceProperties, BodyDef와 바디 렌더 노드는 수정하지 않는다.
 - 적용하면 로드된 폰들에 PawnGraphicSet.ResolveApparelGraphics()를 호출해 의류 그래픽을 갱신한다.
 - 선택값을 비우면 각 폰의 실제 체형을 사용한다.
@@ -30,7 +31,8 @@
 
 - Source/LillyBodyTextureSelectorMod.cs: 모드 진입점, 옵션, 적용 및 캐시 갱신
 - Source/LillyBodyTextureSelectorSettings.cs: 선택 Def 이름 저장
-- Source/Patches/ApparelGraphicRecordGetterPatch.cs: 의류 그래픽 참조 전용 Harmony 패치
+- Source/Patches/ApparelGraphicRecordGetterPatch.cs: 구형 의류 그래픽 레코드 조회용 Harmony 패치
+- Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs: RimWorld 1.7 새 의류 렌더 트리 전용 Harmony 패치
 - Source/UI/BodyTypeSelectorWindow.cs: 모드 목록, 바둑판 UI, 방향 전환, 적용·취소
 - Source/UI/BodyTypePreviewUtility.cs: 방향별 바디 미리보기 텍스처 검색
 - Languages: 한국어·영어 UI
