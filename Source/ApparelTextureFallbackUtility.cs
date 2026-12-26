@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -11,6 +12,20 @@ internal static class ApparelTextureFallbackUtility
     private static readonly Dictionary<string, bool> TextureAvailabilityCache =
         new(StringComparer.OrdinalIgnoreCase);
 
+    public static bool IsApparelExcluded(ThingDef apparelDef)
+    {
+        List<string> excludedNames = LillyBodyTextureSelectorMod.Settings?.ExcludedApparelDefNames;
+        return apparelDef != null
+            && excludedNames != null
+            && excludedNames.Any(name => string.Equals(
+                name, apparelDef.defName, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public static bool IsApparelExcluded(Apparel apparel)
+    {
+        return apparel != null && IsApparelExcluded(apparel.def);
+    }
+
     public static bool TryResolveBodyType(
         Apparel apparel,
         BodyTypeDef originalBodyType,
@@ -18,6 +33,7 @@ internal static class ApparelTextureFallbackUtility
     {
         resolvedBodyType = null;
         return apparel != null
+            && !IsApparelExcluded(apparel.def)
             && TryResolveBodyType(apparel.WornGraphicPath, originalBodyType, out resolvedBodyType);
     }
 
@@ -45,15 +61,21 @@ internal static class ApparelTextureFallbackUtility
                 if (string.IsNullOrWhiteSpace(defName))
                     continue;
 
+                if (string.Equals(
+                    defName,
+                    LillyBodyTextureSelectorSettings.OriginalPawnBodyTypeFallbackToken,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    if (TryCandidate(wornGraphicPath, originalBodyType, visitedDefNames, out resolvedBodyType))
+                        return true;
+                    continue;
+                }
+
                 BodyTypeDef fallbackBodyType = DefDatabase<BodyTypeDef>.GetNamedSilentFail(defName);
                 if (TryCandidate(wornGraphicPath, fallbackBodyType, visitedDefNames, out resolvedBodyType))
                     return true;
             }
         }
-
-        if (settings.UsePawnBodyTypeAsLastFallback
-            && TryCandidate(wornGraphicPath, originalBodyType, visitedDefNames, out resolvedBodyType))
-            return true;
 
         return false;
     }

@@ -25,14 +25,24 @@
   <LillyBodyTextureSelector_MoveFallbackUp>이 체형의 검색 우선순위를 한 단계 높입니다.</LillyBodyTextureSelector_MoveFallbackUp>
   <LillyBodyTextureSelector_MoveFallbackDown>이 체형의 검색 우선순위를 한 단계 낮춥니다.</LillyBodyTextureSelector_MoveFallbackDown>
   <LillyBodyTextureSelector_RemoveFallback>대체 검색 목록에서 이 체형을 제거합니다.</LillyBodyTextureSelector_RemoveFallback>
-  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>폰 실제 체형도 후보에 포함</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>
+  <LillyBodyTextureSelector_OriginalPawnBodyType>원래 캐릭터 체형</LillyBodyTextureSelector_OriginalPawnBodyType>
+  <LillyBodyTextureSelector_OriginalPawnBodyTypeTooltip>이 위치에서 각 폰의 실제 BodyTypeDef를 사용합니다. 대체 순서에서 위아래로 이동하거나 삭제할 수 있습니다.</LillyBodyTextureSelector_OriginalPawnBodyTypeTooltip>
   <LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>기본 의류 텍스처도 검색</LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>
   <LillyBodyTextureSelector_ResetFallbackSettings>대체 순서 기본값 복원</LillyBodyTextureSelector_ResetFallbackSettings>
   <LillyBodyTextureSelector_MissingFallbackBodyType>찾을 수 없는 체형: {0}</LillyBodyTextureSelector_MissingFallbackBodyType>
   <LillyBodyTextureSelector_FallbackOrderHint>목록 위에서부터 의류 텍스처를 검색합니다. 실제 체형과 기본 경로 사용은 왼쪽에서 설정합니다.</LillyBodyTextureSelector_FallbackOrderHint>
   <LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>선택한 BodyTypeDef 이름이 붙은 의류 텍스처를 가장 먼저 찾습니다.</LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>
-  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>선택 체형과 사용자 지정 목록에서 텍스처를 찾지 못하면 폰의 원래 체형 이름으로 다시 검색합니다.</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>
   <LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>체형 이름 접미사가 없는 의류 기본 텍스처 경로를 마지막에 검색합니다.</LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>
   <LillyBodyTextureSelector_ReapplyApparelNow>의상 즉시 재적용</LillyBodyTextureSelector_ReapplyApparelNow>
   <LillyBodyTextureSelector_ReapplyApparelNowTooltip>현재 체형 및 대체 순서 설정을 다시 저장하고, 로드된 폰들의 의류 그래픽을 즉시 다시 계산합니다.</LillyBodyTextureSelector_ReapplyApparelNowTooltip>
+  <LillyBodyTextureSelector_OpenApparelExceptionSelector>예외 의류 설정...</LillyBodyTextureSelector_OpenApparelExceptionSelector>
+  <LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>체형 대체 검색을 건너뛰고 각 폰의 원래 체형으로 의류 그래픽을 찾을 의류를 선택합니다.</LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>
+  <LillyBodyTextureSelector_ApparelExceptionWindowDescription>의류 이미지를 클릭하면 예외 처리가 켜지거나 꺼집니다. 예외 의류는 이 모드의 체형 대체를 건너뛰고 각 폰의 원래 체형을 사용하는 게임 기본 조회를 따릅니다.</LillyBodyTextureSelector_ApparelExceptionWindowDescription>
+  <LillyBodyTextureSelector_ApparelExceptionModFilter>모드 목록</LillyBodyTextureSelector_ApparelExceptionModFilter>
+  <LillyBodyTextureSelector_ApparelExceptionSearch>의류 검색</LillyBodyTextureSelector_ApparelExceptionSearch>
+  <LillyBodyTextureSelector_ApparelExceptionCount>예외 적용 중: {0}개</LillyBodyTextureSelector_ApparelExceptionCount>
+  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>검색된 의류: {0}개 / 예외 적용: {1}개</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
+  <LillyBodyTextureSelector_ApparelExceptionActive>예외 적용 중</LillyBodyTextureSelector_ApparelExceptionActive>
+  <LillyBodyTextureSelector_ApparelExceptionInactive>기본 체형 처리</LillyBodyTextureSelector_ApparelExceptionInactive>
+  <LillyBodyTextureSelector_ApparelExceptionToggleTooltip>클릭하면 이 의류의 예외 처리가 켜지거나 꺼집니다. 변경은 즉시 저장됩니다.</LillyBodyTextureSelector_ApparelExceptionToggleTooltip>
 </LanguageData>

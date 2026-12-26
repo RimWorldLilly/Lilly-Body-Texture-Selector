@@ -7,11 +7,15 @@ namespace Lilly.BodyTextureSelector;
 
 public sealed class LillyBodyTextureSelectorSettings : ModSettings
 {
+    public const string OriginalPawnBodyTypeFallbackToken = "__LILLY_ORIGINAL_PAWN_BODY_TYPE__";
+
     public string SelectedBodyTypeDefName = string.Empty;
     public bool UseSelectedBodyTypeFirst = true;
     public List<string> ApparelBodyTypeFallbackDefNames = new();
-    public bool UsePawnBodyTypeAsLastFallback = true;
-    public bool UseBaseGraphicPathAsFallback = true;
+    public List<string> ExcludedApparelDefNames = new();
+
+    // Reads the old checkbox setting once and migrates it into the ordered fallback list.
+    private bool LegacyUsePawnBodyTypeAsLastFallback = true;
 
     public override void ExposeData()
     {
@@ -19,8 +23,8 @@ public sealed class LillyBodyTextureSelectorSettings : ModSettings
         Scribe_Values.Look(ref SelectedBodyTypeDefName, "selectedBodyTypeDefName", string.Empty);
         Scribe_Values.Look(ref UseSelectedBodyTypeFirst, "useSelectedBodyTypeFirst", true);
         Scribe_Collections.Look(ref ApparelBodyTypeFallbackDefNames, "apparelBodyTypeFallbackDefNames", LookMode.Value);
-        Scribe_Values.Look(ref UsePawnBodyTypeAsLastFallback, "usePawnBodyTypeAsLastFallback", true);
-        Scribe_Values.Look(ref UseBaseGraphicPathAsFallback, "useBaseGraphicPathAsFallback", true);
+        Scribe_Collections.Look(ref ExcludedApparelDefNames, "excludedApparelDefNames", LookMode.Value);
+        Scribe_Values.Look(ref LegacyUsePawnBodyTypeAsLastFallback, "usePawnBodyTypeAsLastFallback", true);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -29,6 +33,23 @@ public sealed class LillyBodyTextureSelectorSettings : ModSettings
                 .Where(name => !string.IsNullOrWhiteSpace(name))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
+
+            ExcludedApparelDefNames ??= new List<string>();
+            ExcludedApparelDefNames = ExcludedApparelDefNames
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (LegacyUsePawnBodyTypeAsLastFallback
+                && !ApparelBodyTypeFallbackDefNames.Contains(
+                    OriginalPawnBodyTypeFallbackToken,
+                    StringComparer.OrdinalIgnoreCase))
+            {
+                ApparelBodyTypeFallbackDefNames.Add(OriginalPawnBodyTypeFallbackToken);
+            }
+
+            // Prevent the legacy default from re-adding the special row after a user removes it.
+            LegacyUsePawnBodyTypeAsLastFallback = false;
         }
     }
 }

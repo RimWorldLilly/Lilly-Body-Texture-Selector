@@ -22,6 +22,10 @@ internal static class ApparelGraphicRecordGetterPatch
         if (!UsesBodyTypeSuffix(apparel))
             return true;
 
+        // Excluded apparel uses vanilla's original pawn-body-type lookup unchanged.
+        if (ApparelTextureFallbackUtility.IsApparelExcluded(apparel.def))
+            return true;
+
         if (bodyType == null)
             bodyType = BodyTypeDefOf.Male;
 

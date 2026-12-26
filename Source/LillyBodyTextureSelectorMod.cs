@@ -31,6 +31,7 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         Instance = this;
         Settings = GetSettings<LillyBodyTextureSelectorSettings>();
         Settings.ApparelBodyTypeFallbackDefNames ??= new List<string>();
+        Settings.ExcludedApparelDefNames ??= new List<string>();
         new Harmony(PackageId).PatchAll(Assembly.GetExecutingAssembly());
     }
 
@@ -109,18 +110,6 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         settingsChanged |= selectedFirstBefore != Settings.UseSelectedBodyTypeFirst;
         y += checkboxHeight + rowGap;
 
-        bool actualBodyBefore = Settings.UsePawnBodyTypeAsLastFallback;
-        Rect actualBodyRect = new(rect.x, y, rect.width, checkboxHeight);
-        Widgets.CheckboxLabeled(
-            actualBodyRect,
-            "LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback".Translate(),
-            ref Settings.UsePawnBodyTypeAsLastFallback);
-        TooltipHandler.TipRegion(
-            actualBodyRect,
-            "LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip".Translate());
-        settingsChanged |= actualBodyBefore != Settings.UsePawnBodyTypeAsLastFallback;
-        y += checkboxHeight + rowGap;
-
         bool basePathBefore = Settings.UseBaseGraphicPathAsFallback;
         Rect basePathRect = new(rect.x, y, rect.width, checkboxHeight);
         Widgets.CheckboxLabeled(
@@ -143,6 +132,18 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         TooltipHandler.TipRegion(
             reapplyRect,
             "LillyBodyTextureSelector_ReapplyApparelNowTooltip".Translate());
+        y += selectorButtonHeight + rowGap;
+
+        Rect exceptionButtonRect = new(rect.x, y, rect.width, selectorButtonHeight);
+        if (Widgets.ButtonText(
+            exceptionButtonRect,
+            "LillyBodyTextureSelector_OpenApparelExceptionSelector".Translate()))
+        {
+            Find.WindowStack.Add(new ApparelExceptionSelectorWindow(this));
+        }
+        TooltipHandler.TipRegion(
+            exceptionButtonRect,
+            "LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip".Translate());
     }
 
     private void DrawFallbackSettings(Rect rect)
@@ -173,7 +174,8 @@ public sealed class LillyBodyTextureSelectorMod : Mod
         {
             Settings.UseSelectedBodyTypeFirst = true;
             Settings.ApparelBodyTypeFallbackDefNames.Clear();
-            Settings.UsePawnBodyTypeAsLastFallback = true;
+            Settings.ApparelBodyTypeFallbackDefNames.Add(
+                LillyBodyTextureSelectorSettings.OriginalPawnBodyTypeFallbackToken);
             Settings.UseBaseGraphicPathAsFallback = true;
             SaveAndRefreshApparelSettings();
         }
@@ -218,12 +220,18 @@ public sealed class LillyBodyTextureSelectorMod : Mod
                     (index + 1).ToString() + ".");
 
                 string defName = fallbackNames[index];
-                BodyTypeDef bodyType = string.IsNullOrWhiteSpace(defName)
+                bool originalPawnBodyType = string.Equals(
+                    defName,
+                    LillyBodyTextureSelectorSettings.OriginalPawnBodyTypeFallbackToken,
+                    StringComparison.OrdinalIgnoreCase);
+                BodyTypeDef bodyType = originalPawnBodyType || string.IsNullOrWhiteSpace(defName)
                     ? null
                     : DefDatabase<BodyTypeDef>.GetNamedSilentFail(defName);
-                string label = bodyType == null
-                    ? "LillyBodyTextureSelector_MissingFallbackBodyType".Translate(defName).ToString()
-                    : string.Format("{0} ({1})", bodyType.LabelCap, bodyType.defName);
+                string label = originalPawnBodyType
+                    ? "LillyBodyTextureSelector_OriginalPawnBodyType".Translate().ToString()
+                    : bodyType == null
+                        ? "LillyBodyTextureSelector_MissingFallbackBodyType".Translate(defName).ToString()
+                        : string.Format("{0} ({1})", bodyType.LabelCap, bodyType.defName);
 
                 Rect labelRect = new(rowRect.x + 26f, rowRect.y, labelWidth, rowHeight);
                 Text.Font = GameFont.Tiny;
@@ -296,6 +304,26 @@ public sealed class LillyBodyTextureSelectorMod : Mod
             return;
 
         Settings.ApparelBodyTypeFallbackDefNames.Add(defName);
+        SaveAndRefreshApparelSettings();
+    }
+
+    public void SetApparelExceptionActive(string apparelDefName, bool active)
+    {
+        if (string.IsNullOrWhiteSpace(apparelDefName))
+            return;
+
+        Settings.ExcludedApparelDefNames ??= new List<string>();
+        bool exists = Settings.ExcludedApparelDefNames.Any(name =>
+            string.Equals(name, apparelDefName, StringComparison.OrdinalIgnoreCase));
+
+        if (active && !exists)
+            Settings.ExcludedApparelDefNames.Add(apparelDefName);
+        else if (!active && exists)
+            Settings.ExcludedApparelDefNames.RemoveAll(name =>
+                string.Equals(name, apparelDefName, StringComparison.OrdinalIgnoreCase));
+        else
+            return;
+
         SaveAndRefreshApparelSettings();
     }
 

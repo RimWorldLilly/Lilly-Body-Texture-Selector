@@ -25,7 +25,10 @@ Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래�
 • 의류 그래픽 조회에도 같은 체형 기준 적용
 • Character Editor의 의상 호환성 검사에도 동일한 선택 체형과 대체 순서 적용 (선택 연동)
 • 선택 체형 의류 텍스처가 없을 때 사용할 대체 체형과 검색 순서 설정
-• 체형별 텍스처가 없는 경우 폰의 실제 체형과 기본 의류 텍스처 경로를 선택적으로 사용
+• 대체 순서 안에 폰의 원래 체형을 나타내는 이동 가능한 특수 항목 제공
+• 예외 의류를 모드별 아이콘 바둑판에서 선택하고 클릭 즉시 저장
+• 예외 의류는 체형 대체 패치를 건너뛰고 폰의 원래 체형으로 게임 기본 의류 그래픽 조회 사용
+• 체형별 텍스처가 없는 경우 기본 의류 텍스처 경로를 선택적으로 사용
 • 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
 • 의상 즉시 재적용 버튼 제공
 • 모드 옵션을 좌우 2열로 배치해 체형 선택과 대체 목록을 분리
@@ -44,6 +47,9 @@ Browse BodyTypeDefs supplied by Core and installed mods, then choose the global 
 • Front, side, and back body texture previews
 • Applies the selected BodyTypeDef paths to the rendered body and body-tattoo mask
 • Uses the selected body type when resolving apparel texture variants
+• Adds a mod-filtered apparel exception window with clickable icon tiles and immediate saving
+• Excluded apparel bypasses body-type fallback and uses vanilla lookup with each pawn's original body type
+• Provides the original pawn body type as a movable special entry in the ordered fallback list
 • Optionally synchronizes Character Editor's pre-equip apparel texture check with the same fallback order
 • Configure an ordered fallback list for apparel that has no texture for the selected body type
 • Optionally try the pawn's actual body type and then the unsuffixed base apparel texture path
@@ -75,5 +81,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selec
 Source code:
 https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/Source/LillyBodyTextureSelectorMod.cs
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.32</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.34</modVersion>
 </ModMetaData>

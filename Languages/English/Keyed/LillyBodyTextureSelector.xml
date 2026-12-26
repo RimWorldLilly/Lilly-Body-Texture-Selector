@@ -25,14 +25,24 @@
   <LillyBodyTextureSelector_MoveFallbackUp>Move this body type one position earlier in the search order.</LillyBodyTextureSelector_MoveFallbackUp>
   <LillyBodyTextureSelector_MoveFallbackDown>Move this body type one position later in the search order.</LillyBodyTextureSelector_MoveFallbackDown>
   <LillyBodyTextureSelector_RemoveFallback>Remove this body type from the fallback list.</LillyBodyTextureSelector_RemoveFallback>
-  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>Include pawn's actual body type</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallback>
+  <LillyBodyTextureSelector_OriginalPawnBodyType>Original pawn body type</LillyBodyTextureSelector_OriginalPawnBodyType>
+  <LillyBodyTextureSelector_OriginalPawnBodyTypeTooltip>Use each pawn's actual BodyTypeDef at this position in the ordered fallback list. Move or remove this entry as needed.</LillyBodyTextureSelector_OriginalPawnBodyTypeTooltip>
   <LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>Also search base apparel texture</LillyBodyTextureSelector_UseBaseGraphicPathAsFallback>
   <LillyBodyTextureSelector_ResetFallbackSettings>Restore fallback defaults</LillyBodyTextureSelector_ResetFallbackSettings>
   <LillyBodyTextureSelector_MissingFallbackBodyType>Missing body type: {0}</LillyBodyTextureSelector_MissingFallbackBodyType>
   <LillyBodyTextureSelector_FallbackOrderHint>Texture variants are checked from top to bottom. Actual-body and base-path options are on the left.</LillyBodyTextureSelector_FallbackOrderHint>
   <LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>Try the apparel variant with the selected BodyTypeDef suffix before other body types.</LillyBodyTextureSelector_UseSelectedBodyTypeFirstTooltip>
-  <LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>When the selected type and custom list have no texture, try the pawn's original body type.</LillyBodyTextureSelector_UsePawnBodyTypeAsLastFallbackTooltip>
   <LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>Try the apparel's unsuffixed wornGraphicPath as the final texture fallback.</LillyBodyTextureSelector_UseBaseGraphicPathAsFallbackTooltip>
   <LillyBodyTextureSelector_ReapplyApparelNow>Reapply apparel now</LillyBodyTextureSelector_ReapplyApparelNow>
   <LillyBodyTextureSelector_ReapplyApparelNowTooltip>Save the current body and fallback settings again, then immediately rebuild apparel graphics for loaded pawns.</LillyBodyTextureSelector_ReapplyApparelNowTooltip>
+  <LillyBodyTextureSelector_OpenApparelExceptionSelector>Apparel exceptions...</LillyBodyTextureSelector_OpenApparelExceptionSelector>
+  <LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>Choose apparel that skips this mod's body-type fallback and uses each pawn's original body type for vanilla graphic lookup.</LillyBodyTextureSelector_OpenApparelExceptionSelectorTooltip>
+  <LillyBodyTextureSelector_ApparelExceptionWindowDescription>Click an apparel tile to toggle its exception. Excluded apparel skips this mod's body-type fallback and uses vanilla lookup with each pawn's original body type.</LillyBodyTextureSelector_ApparelExceptionWindowDescription>
+  <LillyBodyTextureSelector_ApparelExceptionModFilter>Mods</LillyBodyTextureSelector_ApparelExceptionModFilter>
+  <LillyBodyTextureSelector_ApparelExceptionSearch>Search apparel</LillyBodyTextureSelector_ApparelExceptionSearch>
+  <LillyBodyTextureSelector_ApparelExceptionCount>Exceptions active: {0}</LillyBodyTextureSelector_ApparelExceptionCount>
+  <LillyBodyTextureSelector_ApparelExceptionFilteredCount>Apparel found: {0} / exceptions active: {1}</LillyBodyTextureSelector_ApparelExceptionFilteredCount>
+  <LillyBodyTextureSelector_ApparelExceptionActive>Exception active</LillyBodyTextureSelector_ApparelExceptionActive>
+  <LillyBodyTextureSelector_ApparelExceptionInactive>Vanilla body lookup</LillyBodyTextureSelector_ApparelExceptionInactive>
+  <LillyBodyTextureSelector_ApparelExceptionToggleTooltip>Click to enable or disable this apparel exception. Changes are saved immediately.</LillyBodyTextureSelector_ApparelExceptionToggleTooltip>
 </LanguageData>

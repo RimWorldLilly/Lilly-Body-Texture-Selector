@@ -38,6 +38,10 @@ internal static class CharacterEditorApparelPathPatch
         if (settings == null || a?.apparel == null)
             return true;
 
+        // Let Character Editor perform its native pawn-body-type check for excluded apparel.
+        if (ApparelTextureFallbackUtility.IsApparelExcluded(a))
+            return true;
+
         // Keep Character Editor's and vanilla's special no-suffix cases unchanged.
         if (a.apparel.layers != null
             && (a.apparel.layers.Contains(ApparelLayerDefOf.Overhead)

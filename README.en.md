@@ -14,6 +14,7 @@ A RimWorld 1.7 mod that discovers installed BodyTypeDef definitions and lets the
 - Configure an ordered apparel fallback list when an apparel item lacks the selected body-type variant.
 - Checks that a candidate texture asset exists before using it.
 - When Character Editor is installed, its separate apparel compatibility check uses the same selected body type and fallback order. Character Editor remains optional.
+- A dedicated apparel exception window shows a mod-filtered grid of apparel icons. Clicking a tile immediately toggles and saves its fallback exception.
 - Optionally checks the pawn's actual body type and the unsuffixed base apparel path.
 - Invalidates loaded pawns' render graphics immediately after applying settings, whether or not they wear apparel.
 - Provides a two-column settings layout: body selection and fallback toggles on the left, ordered fallback list on the right.
@@ -30,12 +31,14 @@ This mod patches RimWorld 1.7's active worn-apparel path, PawnRenderNode_Apparel
 
 1. Selected body type, when its priority option is enabled.
 2. The user-ordered fallback BodyTypeDef list.
-3. The pawn's actual body type, when enabled.
+3. The original pawn body type: a movable special entry in the ordered list that resolves to each pawn's actual BodyTypeDef.
 4. The unsuffixed base wornGraphicPath, when enabled.
 
 A body-type candidate is accepted only when at least one of its north, east, south, west, or unsuffixed texture assets exists. The base-path fallback uses the vanilla style shader, draw size, and color behavior. If no configured candidate exists, the lookup returns false rather than constructing a missing-texture graphic.
 
-Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics bypass body-type suffix fallback and retain vanilla handling. The mod also optionally patches Character Editor's `ApparelTool.GetApparelPath` helper so its pre-equip texture check follows the same selected type and fallback order. This integration is discovered through reflection and does not add a hard Character Editor dependency. The mod does not create, convert, resize, or modify apparel textures. It does not modify pawn.story.bodyType, gender, or body structure.
+Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics bypass body-type suffix fallback and retain vanilla handling. The mod also optionally patches Character Editor's `ApparelTool.GetApparelPath` helper so its pre-equip texture check follows the same selected type and fallback order. This integration is discovered through reflection and does not add a hard Character Editor dependency. Excluded apparel bypasses this mod's body-type fallback and uses vanilla apparel lookup with each pawn's actual story.bodyType. Select apparel by clicking its icon tile in the dedicated window; the toggle is saved immediately. Transparent blank PNG files still count as existing textures, so apparel using those files must be added to the exception list manually.
+
+The mod does not create, convert, resize, or modify apparel textures. It does not modify pawn.story.bodyType, gender, or body structure.
 
 ## Use
 
@@ -43,8 +46,9 @@ Overhead and EyeCover layers, RenderAsPack apparel, and placeholder graphics byp
 2. Select the source mod in the left pane.
 3. Select a body type from the tile grid and press Apply.
 4. Add body types to the fallback list in the right column.
-5. Use the up and down controls in the right column to change priority, and remove entries that are not needed.
-6. Use Reapply apparel now in the left column to rebuild loaded pawns' apparel graphics.
+5. Use the up and down controls to change priority. The original pawn body type is a special row that can also be moved or removed.
+6. Open Apparel exceptions... in the left column. Click an apparel icon tile in the mod-filtered grid to toggle the exception; the change is saved immediately.
+7. Use Reapply apparel now in the left column to rebuild loaded pawns' apparel graphics.
 
 The fallback defaults search the selected body type first, then any configured list, then the pawn's actual body type, and finally the unsuffixed base path. Restoring fallback defaults does not clear the selected body texture reference. Use default in the body selector itself to clear that global selection.
 

@@ -58,13 +58,16 @@ Assert-Check (-not ($patch -match "pawn\.story\.bodyType\s*=")) "Patch does not 
 $utilityPath = Join-Path $modRoot "Source/ApparelTextureFallbackUtility.cs"
 $utility = Get-Content -LiteralPath $utilityPath -Raw
 Assert-Check ($utility.Contains("ContentFinder<Texture2D>.Get")) "Fallback checks actual texture assets"
-Assert-Check ($utility.Contains("UsePawnBodyTypeAsLastFallback")) "Fallback can check the pawn's actual body type"
+Assert-Check ($utility.Contains("OriginalPawnBodyTypeFallbackToken")) "Original pawn body type is a movable special fallback entry"
+Assert-Check ($utility.Contains("IsApparelExcluded")) "Apparel exception entries bypass the shared fallback resolver"
 Assert-Check ($utility.Contains('wornGraphicPath + "_" + candidate.defName')) "Fallback constructs body-specific apparel paths from the shared path resolver"
 Assert-Check ($utility.Contains("TextureAvailabilityCache")) "Texture availability checks are cached"
 
 $settingsPath = Join-Path $modRoot "Source/LillyBodyTextureSelectorSettings.cs"
 $settings = Get-Content -LiteralPath $settingsPath -Raw
-Assert-Check ($settings.Contains("Scribe_Collections.Look")) "Ordered fallback list is saved"
+Assert-Check ($settings.Contains("Scribe_Collections.Look")) "Ordered fallback list and exception names are saved"
+Assert-Check ($settings.Contains("excludedApparelDefNames")) "Apparel exception list is persisted"
+Assert-Check ($settings.Contains("OriginalPawnBodyTypeFallbackToken")) "Original pawn body type fallback migration is present"
 Assert-Check ($settings.Contains("useBaseGraphicPathAsFallback")) "Base path fallback setting is persisted"
 
 $modPath = Join-Path $modRoot "Source/LillyBodyTextureSelectorMod.cs"
@@ -75,6 +78,17 @@ Assert-Check ($mod.Contains("ResetFallbackSettings")) "Fallback list can restore
 Assert-Check ($mod.Contains("RefreshLoadedApparelGraphics")) "Settings changes refresh loaded pawn graphics"
 Assert-Check ($mod.Contains("Widgets.DrawLineVertical")) "Mod Options uses a vertical two-column split"
 Assert-Check ($mod.Contains("ReapplyApparelGraphicsNow")) "Manual apparel reapply action exists"
+Assert-Check ($mod.Contains("ApparelExceptionSelectorWindow")) "Main settings open a dedicated apparel exception window"
+Assert-Check ($mod.Contains("SetApparelExceptionActive")) "Apparel exception toggles are immediately persisted"
+Assert-Check (-not ($mod.Contains("UsePawnBodyTypeAsLastFallback"))) "Legacy actual-body fallback checkbox is removed from the main UI"
+
+$exceptionWindowPath = Join-Path $modRoot "Source/UI/ApparelExceptionSelectorWindow.cs"
+Assert-Check (Test-Path $exceptionWindowPath) "Dedicated apparel exception selector window exists"
+$exceptionWindow = Get-Content -LiteralPath $exceptionWindowPath -Raw
+Assert-Check ($exceptionWindow.Contains("Widgets.ThingIcon")) "Exception selector displays apparel icons in a tile grid"
+Assert-Check ($exceptionWindow.Contains("Widgets.ButtonInvisible")) "Clicking an apparel tile toggles its exception"
+Assert-Check ($exceptionWindow.Contains("Widgets.TextField")) "Exception selector supports apparel search"
+Assert-Check ($exceptionWindow.Contains("GroupBy(GetModPackageId)")) "Exception selector groups apparel by source mod"
 
 $renderPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeApparelGraphicsPatch.cs"
 $renderPatch = Get-Content -LiteralPath $renderPatchPath -Raw
@@ -87,6 +101,7 @@ $characterEditorPatch = Get-Content -LiteralPath $characterEditorPatchPath -Raw
 Assert-Check ($characterEditorPatch.Contains("CharacterEditor.ApparelTool")) "Character Editor is located by reflection"
 Assert-Check ($characterEditorPatch.Contains('"GetApparelPath"')) "Character Editor apparel path helper is patched"
 Assert-Check ($characterEditorPatch.Contains("TryResolveBodyType")) "Character Editor uses the shared ordered fallback resolver"
+Assert-Check ($characterEditorPatch.Contains("IsApparelExcluded")) "Character Editor bypasses fallback for excluded apparel"
 Assert-Check ($characterEditorPatch.Contains("UseBaseGraphicPathAsFallback")) "Character Editor supports the base apparel path fallback"
 
 $bodyPatchPath = Join-Path $modRoot "Source/Patches/PawnRenderNodeBodyGraphicPatch.cs"
