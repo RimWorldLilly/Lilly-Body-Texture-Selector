@@ -1,6 +1,10 @@
 Lilly Body Texture Selector - Changelog
 ========================================
 
+0.1.2
+-----
+- Complete the initial implementation and repository build setup.
+
 0.1.1
 -----
 - Initial RimWorld 1.7 implementation.
