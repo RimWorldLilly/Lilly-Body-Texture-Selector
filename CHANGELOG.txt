@@ -1,3 +1,7 @@
+v0.1.47
+- [문서] 체형 선택, 미리보기, 대체 순서, 의류 예외 및 즉시 재적용 절차를 About에 한국어·영어로 추가
+- [버전] About 기본 사용 설명 추가에 따른 PATCH 갱신
+
 0.1.45
 ------
 - Replace button-styled mod rows in the apparel exception window with RimWorld's standard selectable list rows.

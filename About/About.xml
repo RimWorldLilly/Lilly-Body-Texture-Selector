@@ -17,74 +17,37 @@
   <loadAfter><li>brrainz.harmony</li></loadAfter>
   <description><![CDATA[
 [한국어]
-Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 의류 그래픽 조회에 사용할 체형 텍스처 기준을 전역으로 선택합니다.
+Core 및 다른 모드가 추가한 BodyTypeDef를 검색하고, 실제 바디 렌더링과 의류 텍스처 조회에 사용할 전역 체형 기준을 선택합니다. 선택 체형은 폰의 실제 체형이나 신체 구조를 바꾸지 않습니다.
 
-• 모드별 체형 목록과 바디 텍스처 미리보기
-• 정면 기본 표시, 측면·후면 회전 미리보기
-• 선택한 BodyTypeDef의 실제 바디 텍스처와 몸 문신 마스크에 적용
-• 의류 그래픽 조회에도 같은 체형 기준 적용
-• Character Editor의 의상 호환성 검사에도 동일한 선택 체형과 대체 순서 적용 (선택 연동)
-• 선택 체형 의류 텍스처가 없을 때 사용할 대체 체형과 검색 순서 설정
-• 대체 순서 안에 폰의 원래 체형을 나타내는 이동 가능한 특수 항목 제공
-• 예외 의류를 모드별 아이콘 바둑판에서 선택하고 클릭 즉시 저장
-• 모드 목록은 버튼형 행이 아닌 게임 기본 선택 목록으로 표시
-• 전체, 예외 적용, 예외 미적용 상태 필터 제공
-• 현재 필터에 표시된 의류만 일괄 예외 선택 및 해제
-• 예외 의류는 체형 대체 패치를 건너뛰고 폰의 원래 체형으로 게임 기본 의류 그래픽 조회 사용
-• 체형별 텍스처가 없는 경우 기본 의류 텍스처 경로를 선택적으로 사용
-• 적용 즉시 로드된 폰의 의류 그래픽 캐시 갱신
-• 의상 즉시 재적용 버튼 제공
-• 모드 옵션을 좌우 2열로 배치해 체형 선택과 대체 목록을 분리
-• 기본값 복원
+[사용 방법]
+1. 옵션 > 모드 설정 > **Lilly Body Texture Selector**를 엽니다.
+2. **바디 텍스처 기준 선택**을 눌러 체형 선택 창을 엽니다. 모드 목록과 체형 미리보기에서 원하는 BodyTypeDef를 선택하고 **적용**을 누릅니다.
+3. 오른쪽 **대체 체형 검색 순서**에서 **체형 추가**를 눌러 대체 체형을 넣고 위·아래 버튼으로 검색 순서를 정합니다. **원래 캐릭터 체형** 항목은 각 폰의 실제 체형을 후보로 사용합니다.
+4. 선택 체형의 의류 텍스처가 없을 때 기본 의류 텍스처 경로까지 찾도록 하려면 해당 옵션을 켭니다.
+5. **예외 의류 설정**에서 특정 의류를 예외로 지정할 수 있습니다. 변경 후 그래픽이 바로 갱신되지 않으면 **의상 즉시 재적용**을 누릅니다.
 
-의류 체형 대체 검색은 선택한 체형을 먼저 확인하고, 사용자가 등록한 대체 체형 목록을 위에서 아래 순서로 검색합니다. 이후 옵션에 따라 폰의 실제 체형, 체형 접미사가 없는 기본 의류 경로를 확인합니다. 각 단계는 해당 텍스처 파일이 실제로 존재하는 경우에만 선택됩니다.
-
-중요: 폰의 실제 체형, 성별, 신체 구조는 변경하지 않습니다. 선택한 체형은 실제 바디 렌더 텍스처와 의류 체형별 텍스처 조회에 사용됩니다. Overhead/EyeCover 레이어, RenderAsPack 의류 및 플레이스홀더 그래픽은 게임의 기본 동작대로 체형 접미사를 사용하지 않습니다.
-
-RimWorld 1.7 전용. Harmony 필요.
+[적용 범위 및 제한]
+선택한 BodyTypeDef의 바디·문신 마스크 텍스처와 의류 체형별 그래픽 경로에 적용됩니다. 폰의 실제 BodyTypeDef, 성별, 신체 구조는 변경하지 않습니다. Overhead/EyeCover, RenderAsPack 및 플레이스홀더 그래픽은 바닐라 동작을 유지합니다. Harmony가 필요합니다.
 
 [English]
-Browse BodyTypeDefs supplied by Core and installed mods, then choose the global body texture reference used for the body renderer and apparel variant lookup.
+Browse BodyTypeDefs supplied by Core and installed mods, then choose the global body-texture reference used by the body renderer and apparel texture lookup. The selected reference does not change a pawn's actual body type or body structure.
 
-• Body types grouped by their source mod
-• Front, side, and back body texture previews
-• Applies the selected BodyTypeDef paths to the rendered body and body-tattoo mask
-• Uses the selected body type when resolving apparel texture variants
-• Adds a mod-filtered apparel exception window with clickable icon tiles and immediate saving
-• Uses native selectable list rows instead of button-styled mod entries
-• Filters apparel by exception state and bulk toggles the currently filtered apparel
-• Excluded apparel bypasses body-type fallback and uses vanilla lookup with each pawn's original body type
-• Provides the original pawn body type as a movable special entry in the ordered fallback list
-• Optionally synchronizes Character Editor's pre-equip apparel texture check with the same fallback order
-• Configure an ordered fallback list for apparel that has no texture for the selected body type
-• Optionally try the pawn's actual body type and then the unsuffixed base apparel texture path
-• Refreshes loaded pawns' render graphics immediately after applying settings
-• Adds a manual Reapply apparel now button
-• Uses a two-column settings layout with body settings on the left and fallback list on the right
-• Restore fallback defaults
+[How to use]
+1. Open **Options > Mod Settings > Lilly Body Texture Selector**.
+2. Click **Select body texture reference** to open the selector. Choose a BodyTypeDef from the mod list and preview grid, then click **Apply**.
+3. In **Apparel fallback order**, use **Add fallback body type** and the up/down controls to arrange the search order. The **Original pawn body type** entry uses each pawn's real BodyTypeDef at that position.
+4. Enable the base apparel graphic-path fallback when you also want to try unsuffixed apparel textures.
+5. Open the apparel-exception selector to exclude specific apparel from body-type fallback. Use **Reapply apparel now** when you need to refresh loaded pawn apparel graphics immediately.
 
-Apparel resolution checks the selected body type first, then the user-ordered fallback list. Depending on the options, it next checks the pawn's actual body type and the unsuffixed base apparel path. A candidate is used only when its texture asset exists.
+[Scope and limitations]
+The selected BodyTypeDef is used for body and body-tattoo textures and apparel body-type graphic variants. It does not change a pawn's actual BodyTypeDef, gender, or body structure. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics retain vanilla behavior. Harmony is required.
 
-Important: This mod does not change a pawn's actual BodyTypeDef, gender, or body structure. The selected type changes the rendered body texture and the body-type-specific apparel lookup. Overhead/EyeCover layers, RenderAsPack apparel, and placeholder graphics retain vanilla behavior and do not use a body-type suffix.
-
-For RimWorld 1.7. Requires Harmony.
-
-[저작권 및 라이선스]
-Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
+[Documentation]
+한국어: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.ko.md
+English: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.en.md
 
 [Copyright and License]
-Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
-
-More details:
-한국어 설명서: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.ko.md
-English documentation: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/README.en.md
-
-Source code:
-https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/Source/LillyBodyTextureSelectorMod.cs
-  ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.45</modVersion>
+Copyright (C) 2026 Lilly. GNU General Public License version 3 only (GPL-3.0-only). License text: https://github.com/RimWorldLilly/Lilly-Body-Texture-Selector/blob/main/LICENSE
+]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.47</modVersion>
 </ModMetaData>
